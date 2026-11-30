@@ -177,6 +177,20 @@
   .dir-add-cta { font-size: 14px; color: var(--ink-muted); margin: -0.5rem 0 1.25rem; }
   .dir-add-cta a { color: var(--green-mid); font-weight: 700; }
 
+  /* FARM STANDS */
+  .farm-section { background: var(--green-pale); border-top: 3px solid var(--green-light); border-bottom: 1px solid var(--border); padding: 3.5rem 1.5rem; margin-top: 3rem; }
+  .farm-inner { max-width: 1060px; margin: 0 auto; }
+  .farm-section .cards-grid { padding-bottom: 0; }
+  .farm-section .cards-grid[hidden], .farm-empty[hidden] { display: none; }
+  .farm-section .biz-card { border-color: var(--green-light); }
+  .farm-empty { background: var(--paper); border: 1.5px dashed var(--green-light); border-radius: 12px; padding: 2rem 1.5rem; text-align: center; }
+  .farm-empty h3 { font-family: 'Playfair Display', serif; font-size: 1.35rem; color: var(--green-dark); margin-bottom: 0.4rem; }
+  .farm-empty p { font-size: 14.5px; color: var(--ink-muted); max-width: 560px; margin: 0 auto 1.25rem; line-height: 1.7; }
+  .farm-empty .btn { background: var(--green-dark); color: #fff; }
+  .farm-empty .btn:hover { background: var(--green-mid); }
+  .farm-foot { font-size: 13.5px; color: var(--ink-muted); margin-top: 1.25rem; }
+  .farm-foot a { color: var(--green-mid); font-weight: 700; }
+
   /* LIST YOUR BUSINESS */
   .biz-submit { background: var(--green-pale); padding: 3rem 0 4rem; }
   .biz-submit .card { background: var(--paper); }
@@ -449,6 +463,22 @@
     <p class="stay-note">Run a place to stay we should add? <a href="#list-your-business">Submit it here</a> or email <a href="mailto:contact@visitwatseka.com">contact@visitwatseka.com</a>.</p>
   </div>
 </div>
+
+<!-- FARM STANDS -->
+<section class="farm-section" id="farm-stands">
+  <div class="farm-inner">
+    <div class="eyebrow"><span class="eyebrow-text">Fresh From the Farm</span></div>
+    <h2 class="section-title">Farm Stands</h2>
+    <p class="section-sub">Roadside stands, u-pick patches, fresh eggs, honey, and seasonal produce straight from Iroquois County growers. Hours change with the seasons, so check their page before you head out.</p>
+    <div class="cards-grid" id="farm-grid" hidden></div>
+    <div class="farm-empty" id="farm-empty">
+      <h3>Run a farm stand?</h3>
+      <p>Whether it's sweet corn at the end of the driveway, a pumpkin patch, or a cooler of farm-fresh eggs, we'd love to help people find you. Listing is free.</p>
+      <a class="btn" href="#list-your-business" data-pick-category="Farm Stands">List Your Farm Stand</a>
+    </div>
+    <p class="farm-foot">Have a farm stand that isn't listed? <a href="#list-your-business" data-pick-category="Farm Stands">Add it here</a>. Looking for more local growers? Visit the <a href="/farmers-market/">Downtown Watseka Farmers Market</a>.</p>
+  </div>
+</section>
 
 <!-- WATSEKA DIRECTORY -->
 <div class="directory-section">
@@ -1209,7 +1239,7 @@
             <input type="tel" id="bz-phone" name="phone" maxlength="40" placeholder="(815) 000-0000">
           </div>
           <div class="field span-2">
-            <label for="bz-desc">Short Description <span class="req">*</span> <span class="hint">A sentence or two about what you offer.</span></label>
+            <label for="bz-desc">Short Description <span class="req">*</span> <span class="hint">A sentence or two about what you offer. Farm stands: include what you sell and your season or hours.</span></label>
             <textarea id="bz-desc" name="description" rows="3" maxlength="600" required></textarea>
           </div>
           <div class="field span-2">

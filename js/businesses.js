@@ -34,6 +34,9 @@ var BUSINESS_API_URL = 'https://script.google.com/macros/s/AKfycbwTDH8nIEx15IzDb
       o.value = t.textContent;
       select.appendChild(o);
     });
+    var farm = el('option', null, 'Farm Stands');
+    farm.value = farm.textContent;
+    select.insertBefore(farm, select.options[1] || null);
     var stay = el('option', null, 'Lodging & Places to Stay');
     stay.value = stay.textContent;
     select.appendChild(stay);
@@ -112,7 +115,50 @@ var BUSINESS_API_URL = 'https://script.google.com/macros/s/AKfycbwTDH8nIEx15IzDb
     return row;
   }
 
+  function isFarmStand(b) {
+    return /farm ?stand/.test(norm(b.category));
+  }
+
+  // Highlighted card for the Farm Stands section near the top of the page.
+  function farmCard(b) {
+    var card = el('div', 'biz-card');
+    var top = el('div', 'biz-card-top');
+    top.appendChild(el('div', 'biz-name', b.name));
+    card.appendChild(top);
+    var tags = el('div', 'biz-tags');
+    tags.appendChild(el('span', 'town-tag', b.town || 'Watseka'));
+    card.appendChild(tags);
+    var addr = b.address + (b.town && norm(b.address).indexOf(norm(b.town)) === -1 ? ', ' + b.town : '');
+    card.appendChild(el('div', 'biz-address', addr));
+    var tel = b.phone && telHref(b.phone);
+    if (tel) {
+      var p = el('a', 'biz-phone', b.phone);
+      p.href = tel;
+      card.appendChild(p);
+    }
+    if (b.description) card.appendChild(el('div', 'biz-desc', b.description));
+    var links = el('div', 'biz-links');
+    links.appendChild(link('https://www.google.com/maps/search/?api=1&query=' +
+      encodeURIComponent(addr + ', IL'), 'web', 'Directions'));
+    if (b.website) links.appendChild(link(b.website, 'web', 'Website'));
+    if (b.facebook) links.appendChild(link(b.facebook, 'fb', 'Facebook'));
+    if (b.instagram) links.appendChild(link(b.instagram, 'ig', 'Instagram'));
+    card.appendChild(links);
+    return card;
+  }
+
+  function addFarmStands(list) {
+    var grid = document.getElementById('farm-grid');
+    if (!grid) return;
+    var farms = list.filter(isFarmStand);
+    if (!farms.length) return;
+    farms.forEach(function (b) { grid.appendChild(farmCard(b)); });
+    grid.hidden = false;
+    document.getElementById('farm-empty').hidden = true;
+  }
+
   function addToDirectory(list) {
+    addFarmStands(list);
     list.forEach(function (b) {
       var panel = panelFor(b.category);
       if (!panel) return;
@@ -168,7 +214,12 @@ var BUSINESS_API_URL = 'https://script.google.com/macros/s/AKfycbwTDH8nIEx15IzDb
   function initForm() {
     var form = document.getElementById('biz-form');
     if (!form) return;
-    fillCategories(form.querySelector('select[name="category"]'));
+    var catSelect = form.querySelector('select[name="category"]');
+    fillCategories(catSelect);
+    // "List your farm stand" links pre-pick the category.
+    document.querySelectorAll('[data-pick-category]').forEach(function (a) {
+      a.addEventListener('click', function () { catSelect.value = a.getAttribute('data-pick-category'); });
+    });
     var fileInput = form.querySelector('input[name="logo"]');
     var preview = form.querySelector('.ev-flyer-preview');
     var errorBox = form.querySelector('.ev-form-error');
