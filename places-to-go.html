@@ -173,6 +173,24 @@
   .cat-panel .dir-member-list { background: var(--paper); border: 1px solid var(--border); border-radius: 8px; }
   .dir-member-phone { display: inline-block; align-self: flex-start; font-size: 12px; font-weight: 700; color: var(--green-mid); text-decoration: none; margin-top: 1px; }
   .dir-member-phone:hover { color: var(--green-dark); text-decoration: underline; }
+  .dir-member-desc { font-size: 12px; color: var(--ink-muted); line-height: 1.45; margin-top: 2px; }
+  .dir-add-cta { font-size: 14px; color: var(--ink-muted); margin: -0.5rem 0 1.25rem; }
+  .dir-add-cta a { color: var(--green-mid); font-weight: 700; }
+
+  /* LIST YOUR BUSINESS */
+  .biz-submit { background: var(--green-pale); padding: 3rem 0 4rem; }
+  .biz-submit .card { background: var(--paper); }
+  .ev-private { font-size: 13px; color: var(--ink-muted); margin-bottom: 1rem; }
+  .ev-flyer-preview[hidden] { display: none; }
+  .ev-flyer-preview img { max-height: 140px; width: auto; border-radius: 8px; border: 1px solid var(--border); margin-top: 6px; }
+  .ev-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .ev-agree { margin-top: 1.25rem; text-transform: none; font-weight: 400; letter-spacing: 0; }
+  .ev-form-error { margin-top: 1rem; color: var(--red); font-weight: 700; font-size: 14px; text-align: center; }
+  .ev-form-error[hidden], #biz-form[hidden], .ev-thanks[hidden] { display: none; }
+  .ev-thanks { text-align: center; background: var(--paper); border: 1px solid var(--border); border-radius: 12px; padding: 2.5rem 1.5rem; }
+  .ev-thanks h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--green-dark); margin-bottom: 0.5rem; }
+  .ev-thanks p { color: var(--ink-muted); }
+  .biz-submit input[type="file"] { font-size: 14px; }
   .biz-phone { font-size: 12.5px; font-weight: 700; color: var(--green-mid); text-decoration: none; }
   .biz-phone:hover { color: var(--green-dark); text-decoration: underline; }
 
@@ -428,7 +446,7 @@
         </div>
       </div>
     </div>
-    <p class="stay-note">Know a place to stay we should add? Email <a href="mailto:contact@visitwatseka.com">contact@visitwatseka.com</a> and we'll get it listed.</p>
+    <p class="stay-note">Run a place to stay we should add? <a href="#list-your-business">Submit it here</a> or email <a href="mailto:contact@visitwatseka.com">contact@visitwatseka.com</a>.</p>
   </div>
 </div>
 
@@ -437,6 +455,7 @@
   <div class="eyebrow"><span class="eyebrow-text">Watseka Businesses</span></div>
   <h2 class="section-title">Explore Watseka by Category</h2>
   <p class="section-sub">Watseka businesses and organizations, organized by category.</p>
+  <p class="dir-add-cta">Don't see your business? <a href="#list-your-business">Add it to the directory</a>. It's free, and you don't need to be a Chamber member.</p>
   <div class="chamber-key">
     <span class="chamber-star" title="Chamber Member">&#9733; Chamber Member</span>
     <span>Denotes a member of the Watseka Area Chamber of Commerce.</span>
@@ -1155,8 +1174,116 @@
       </div></div>
       </div></div>
     </div>
-  </div><p style="font-size:12px;color:var(--ink-light);margin-top:1.5rem;font-style:italic;">Source: Watseka Area Chamber of Commerce Membership Directory 2026. To update your listing, email <a href="mailto:contact@visitwatseka.com" style="color:var(--green-mid)">contact@visitwatseka.com</a>.</p>
+  </div><p style="font-size:12px;color:var(--ink-light);margin-top:1.5rem;font-style:italic;">Chamber listings are from the Watseka Area Chamber of Commerce Membership Directory 2026. Not listed? <a href="#list-your-business" style="color:var(--green-mid)">Add your business</a>. To update an existing listing, email <a href="mailto:contact@visitwatseka.com" style="color:var(--green-mid)">contact@visitwatseka.com</a>.</p>
 </div>
+
+<!-- LIST YOUR BUSINESS -->
+<section class="biz-submit" id="list-your-business">
+  <div class="container-narrow">
+    <h2 class="section-title">List Your Business</h2>
+    <p class="section-subtitle">Own or run a business or organization in Watseka or Iroquois County? Add it to our directory for free. Chamber membership is not required. We review every submission, usually within a few days.</p>
+
+    <form id="biz-form" class="card">
+      <div class="card-body">
+        <div class="field-grid">
+          <div class="field span-2">
+            <label for="bz-name">Business Name <span class="req">*</span></label>
+            <input type="text" id="bz-name" name="name" maxlength="120" required>
+          </div>
+          <div class="field">
+            <label for="bz-cat">Category <span class="req">*</span></label>
+            <select id="bz-cat" name="category" required>
+              <option value="">Choose a category</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bz-town">Town <span class="req">*</span></label>
+            <input type="text" id="bz-town" name="town" maxlength="60" value="Watseka" required>
+          </div>
+          <div class="field">
+            <label for="bz-addr">Street Address <span class="req">*</span></label>
+            <input type="text" id="bz-addr" name="address" maxlength="200" placeholder="e.g. 123 E. Walnut St." required>
+          </div>
+          <div class="field">
+            <label for="bz-phone">Business Phone</label>
+            <input type="tel" id="bz-phone" name="phone" maxlength="40" placeholder="(815) 000-0000">
+          </div>
+          <div class="field span-2">
+            <label for="bz-desc">Short Description <span class="req">*</span> <span class="hint">A sentence or two about what you offer.</span></label>
+            <textarea id="bz-desc" name="description" rows="3" maxlength="600" required></textarea>
+          </div>
+          <div class="field span-2">
+            <label for="bz-site">Website</label>
+            <input type="url" id="bz-site" name="site" maxlength="500" placeholder="https://">
+          </div>
+          <div class="field">
+            <label for="bz-fb">Facebook Page</label>
+            <input type="url" id="bz-fb" name="facebook" maxlength="500" placeholder="https://facebook.com/...">
+          </div>
+          <div class="field">
+            <label for="bz-ig">Instagram</label>
+            <input type="url" id="bz-ig" name="instagram" maxlength="500" placeholder="https://instagram.com/...">
+          </div>
+          <div class="field span-2">
+            <label for="bz-logo">Logo or Photo <span class="hint">Optional. A square image looks best.</span></label>
+            <input type="file" id="bz-logo" name="logo" accept="image/*">
+            <div class="ev-flyer-preview" hidden></div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+        <p class="ev-private">Your contact info is only for us, in case we have a question. It won't be shown on the site.</p>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="bz-cname">Your Name <span class="req">*</span></label>
+            <input type="text" id="bz-cname" name="contactName" maxlength="100" required>
+          </div>
+          <div class="field">
+            <label for="bz-cemail">Your Email <span class="req">*</span></label>
+            <input type="email" id="bz-cemail" name="contactEmail" maxlength="150" required>
+          </div>
+          <div class="field">
+            <label for="bz-cphone">Your Phone</label>
+            <input type="tel" id="bz-cphone" name="contactPhone" maxlength="40">
+          </div>
+          <div class="field">
+            <label for="bz-role">Your Role</label>
+            <select id="bz-role" name="role">
+              <option value="Owner">Owner</option>
+              <option value="Manager">Manager</option>
+              <option value="Employee">Employee</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="field span-2">
+            <label for="bz-note">Anything else we should know?</label>
+            <input type="text" id="bz-note" name="note" maxlength="1000">
+          </div>
+        </div>
+        <div class="ev-hp" aria-hidden="true">
+          <label for="bz-website">Leave this empty</label>
+          <input type="text" id="bz-website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <label class="agree-item ev-agree">
+          <input type="checkbox" name="permission" required>
+          <span>I own or represent this business and give Visit Watseka permission to list it, along with any logo I've shared.</span>
+        </label>
+
+        <p class="ev-form-error" role="alert" hidden></p>
+        <div style="text-align:center; margin-top:1.25rem;">
+          <button type="submit" class="btn-submit">Submit Business</button>
+        </div>
+      </div>
+    </form>
+
+    <div id="biz-thanks" class="ev-thanks" hidden>
+      <h3>Thanks for reaching out!</h3>
+      <p>Your business was sent for review. Once it's approved it will show up in the directory above.</p>
+    </div>
+  </div>
+</section>
 
 <!-- MAP -->
 <div class="map-section">
@@ -1367,9 +1494,11 @@
 
   (function(){
     var grid = document.getElementById('cat-grid');
-    var tiles = Array.prototype.slice.call(document.querySelectorAll('.cat-tile'));
+    // Looked up fresh each time, since approved submissions (js/businesses.js)
+    // can add listings, tiles, and panels after the page loads.
+    var tiles = { forEach: function(f){ document.querySelectorAll('.cat-tile').forEach(f); } };
     var toggle = document.getElementById('cat-toggle');
-    var panels = Array.prototype.slice.call(document.querySelectorAll('.cat-panel'));
+    var panels = { forEach: function(f){ document.querySelectorAll('.cat-panel').forEach(f); } };
     var hint = document.getElementById('cat-hint');
     var search = document.getElementById('dir-search');
     function showOne(id, tile){
@@ -1379,7 +1508,10 @@
       var el = document.getElementById(id);
       if (el) { var y = el.getBoundingClientRect().top + window.pageYOffset - 120; window.scrollTo({ top: y, behavior: 'smooth' }); }
     }
-    tiles.forEach(function(t){ t.addEventListener('click', function(){ showOne(t.getAttribute('data-target'), t); }); });
+    grid.addEventListener('click', function(e){
+      var t = e.target.closest('.cat-tile');
+      if (t) showOne(t.getAttribute('data-target'), t);
+    });
     toggle.addEventListener('click', function(){
       var open = grid.classList.toggle('show-all');
       toggle.textContent = open ? 'Show Fewer Categories' : 'View All Categories';
@@ -1446,5 +1578,6 @@
 })();
 </script>
 <script src="/js/main.js"></script>
+<script src="/js/businesses.js"></script>
 </body>
 </html>
