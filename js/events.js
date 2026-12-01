@@ -42,19 +42,41 @@ var EVENTS_API_URL = 'https://script.google.com/macros/s/AKfycbwTDH8nIEx15IzDbsR
   }
 
   /* ── Carousel ─────────────────────────────────────────── */
+  // Events are grouped by town, Watseka first, then other towns A to Z.
+  // Each town keeps its events in date order. With only one town, the
+  // list shows as a single row with no town heading.
+  function townName(ev) {
+    var t = String(ev.town || '').trim().replace(/\s+/g, ' ');
+    if (!t) return 'Watseka';
+    return t.replace(/\b([a-z])/g, function (c) { return c.toUpperCase(); });
+  }
+
+  function groupByTown(events) {
+    var groups = {}, order = [];
+    events.forEach(function (ev) {
+      var name = townName(ev);
+      var key = name.toLowerCase();
+      if (!groups[key]) { groups[key] = { name: name, events: [] }; order.push(key); }
+      groups[key].events.push(ev);
+    });
+    order.sort(function (a, b) {
+      if (a === 'watseka') return -1;
+      if (b === 'watseka') return 1;
+      return a < b ? -1 : a > b ? 1 : 0;
+    });
+    return order.map(function (k) { return groups[k]; });
+  }
+
   function initCarousel() {
     var wrap = document.getElementById('events-carousel');
     if (!wrap) return;
-    var track = wrap.querySelector('.ev-track');
     var status = wrap.querySelector('.ev-status');
-    var prev = wrap.querySelector('.ev-prev');
-    var next = wrap.querySelector('.ev-next');
 
     function showStatus(msg) {
       status.textContent = msg;
       status.hidden = false;
-      track.hidden = true;
-      prev.hidden = next.hidden = true;
+      wrap.querySelector('.ev-track').hidden = true;
+      wrap.querySelector('.ev-prev').hidden = wrap.querySelector('.ev-next').hidden = true;
     }
 
     if (!EVENTS_API_URL) {
@@ -71,41 +93,37 @@ var EVENTS_API_URL = 'https://script.google.com/macros/s/AKfycbwTDH8nIEx15IzDbsR
           return;
         }
         status.hidden = true;
-        track.hidden = false;
-        events.forEach(function (ev) { track.appendChild(card(ev)); });
-        updateArrows();
+        var groups = groupByTown(events);
+        var after = wrap;
+        groups.forEach(function (g, i) {
+          var row = wrap;
+          if (i > 0) {
+            row = el('div', 'ev-carousel');
+            row.innerHTML = '<button type="button" class="ev-arrow ev-prev" aria-label="Previous events" hidden>&#8249;</button>' +
+              '<div class="ev-track"></div>' +
+              '<button type="button" class="ev-arrow ev-next" aria-label="More events" hidden>&#8250;</button>';
+            after.parentNode.insertBefore(row, after.nextSibling);
+          }
+          if (groups.length > 1) {
+            row.parentNode.insertBefore(el('h3', 'ev-town', g.name), row);
+            row.setAttribute('aria-label', 'Events in ' + g.name);
+            row.setAttribute('role', 'region');
+          }
+          fillRow(row, g.events);
+          after = row;
+        });
       })
       .catch(function () {
         showStatus('We could not load events right now. Please check back soon.');
       });
+  }
 
-    function card(ev) {
-      var btn = el('button', 'ev-card');
-      btn.type = 'button';
-      btn.setAttribute('aria-label', ev.title + ', ' + fmtWhen(ev, false) + '. View details');
-
-      var media = el('div', 'ev-card-media');
-      if (ev.image) {
-        var img = el('img');
-        img.src = ev.image;
-        img.alt = '';
-        img.loading = 'lazy';
-        media.appendChild(img);
-      } else {
-        media.appendChild(el('span', 'ev-card-noimg', ev.title));
-      }
-      btn.appendChild(media);
-
-      var body = el('div', 'ev-card-body');
-      body.appendChild(el('div', 'ev-card-date', fmtWhen(ev, false)));
-      body.appendChild(el('div', 'ev-card-title', ev.title));
-      var meta = [fmtTime(ev), ev.location].filter(Boolean).join(' · ');
-      if (meta) body.appendChild(el('div', 'ev-card-meta', meta));
-      btn.appendChild(body);
-
-      btn.addEventListener('click', function () { openModal(ev, btn); });
-      return btn;
-    }
+  function fillRow(row, events) {
+    var track = row.querySelector('.ev-track');
+    var prev = row.querySelector('.ev-prev');
+    var next = row.querySelector('.ev-next');
+    track.hidden = false;
+    events.forEach(function (ev) { track.appendChild(card(ev)); });
 
     function step() {
       var c = track.querySelector('.ev-card');
@@ -121,6 +139,35 @@ var EVENTS_API_URL = 'https://script.google.com/macros/s/AKfycbwTDH8nIEx15IzDbsR
     next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
     track.addEventListener('scroll', updateArrows, { passive: true });
     window.addEventListener('resize', updateArrows);
+    updateArrows();
+  }
+
+  function card(ev) {
+    var btn = el('button', 'ev-card');
+    btn.type = 'button';
+    btn.setAttribute('aria-label', ev.title + ', ' + fmtWhen(ev, false) + '. View details');
+
+    var media = el('div', 'ev-card-media');
+    if (ev.image) {
+      var img = el('img');
+      img.src = ev.image;
+      img.alt = '';
+      img.loading = 'lazy';
+      media.appendChild(img);
+    } else {
+      media.appendChild(el('span', 'ev-card-noimg', ev.title));
+    }
+    btn.appendChild(media);
+
+    var body = el('div', 'ev-card-body');
+    body.appendChild(el('div', 'ev-card-date', fmtWhen(ev, false)));
+    body.appendChild(el('div', 'ev-card-title', ev.title));
+    var meta = [fmtTime(ev), ev.location].filter(Boolean).join(' · ');
+    if (meta) body.appendChild(el('div', 'ev-card-meta', meta));
+    btn.appendChild(body);
+
+    btn.addEventListener('click', function () { openModal(ev, btn); });
+    return btn;
   }
 
   /* ── Event detail modal ───────────────────────────────── */
@@ -274,6 +321,7 @@ var EVENTS_API_URL = 'https://script.google.com/macros/s/AKfycbwTDH8nIEx15IzDbsR
           endDate: fd.get('endDate'),
           startTime: to12h(fd.get('startTime')),
           endTime: to12h(fd.get('endTime')),
+          town: fd.get('town'),
           location: fd.get('location'),
           address: fd.get('address'),
           description: fd.get('description'),

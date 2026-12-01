@@ -33,6 +33,8 @@
   .ev-arrow:disabled { opacity: 0.35; cursor: default; }
   .ev-prev { left: -14px; }
   .ev-next { right: -14px; }
+  .ev-town { font-family: 'Playfair Display', serif; font-size: 1.35rem; font-weight: 700; color: var(--green-dark); margin: 1.75rem 0 0.75rem; padding-bottom: 0.35rem; border-bottom: 2px solid var(--border); }
+  .ev-town:first-of-type { margin-top: 0.5rem; }
   .ev-cta { text-align: center; margin-top: 1.25rem; color: var(--ink-muted); font-size: 14px; }
   .ev-cta a { font-weight: 700; }
 
@@ -192,6 +194,18 @@
           <div class="field">
             <label for="ev-etime">End Time</label>
             <input type="time" id="ev-etime" name="endTime">
+          </div>
+          <div class="field span-2">
+            <label for="ev-town">Town <span class="req">*</span></label>
+            <input type="text" id="ev-town" name="town" maxlength="60" value="Watseka" list="ev-towns" required>
+            <datalist id="ev-towns">
+              <option value="Watseka"><option value="Ashkum"><option value="Beaverville"><option value="Buckley">
+              <option value="Chebanse"><option value="Cissna Park"><option value="Clifton"><option value="Crescent City">
+              <option value="Danforth"><option value="Donovan"><option value="Gilman"><option value="Iroquois">
+              <option value="Loda"><option value="Martinton"><option value="Milford"><option value="Onarga">
+              <option value="Papineau"><option value="Sheldon"><option value="Thawville"><option value="Wellington">
+              <option value="Woodland">
+            </datalist>
           </div>
           <div class="field">
             <label for="ev-loc">Location / Venue <span class="req">*</span></label>
