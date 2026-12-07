@@ -4,9 +4,12 @@
    "Surprise Me" guide built at random from the places below.
 
    To add a place: add it to PLACES. `kinds` decides which random
-   slots it can fill (eat, drink, treat, shop, do, pamper).
+   slots it can fill (eat, drink, treat, shop, do, pamper, outdoors).
    `kids: false` keeps it out of random guides when "Bringing
    kids" is checked. `season: [6, 10]` = only June to October.
+   `dates: [[11, 26], [1, 2]]` = only Nov 26 to Jan 2. Places that
+   share a `group` (same park) never land in one random guide.
+   `map` overrides the address used for Map the Route.
    To add a guide: add it to GUIDES. A stop's `place` can be a
    list; the first one that's open/in season and not already
    used in that guide is picked.
@@ -169,6 +172,85 @@
         'Treat yourself. Call ahead so they can fit your group in.'
       ]
     },
+    lakeview: {
+      name: 'Lakeview Park', addr: '200 Brianna Dr.', link: '/things-to-do.html#park-lakeview',
+      kinds: ['outdoors', 'do'], kids: true, group: 'lakeview',
+      ideas: [
+        'Walk the path around the pond and read this month\'s Story Walk book, picked by the Watseka Public Library.',
+        'Race to the top of the faux rock climbing wall on the playground.',
+        'Bring a pole and try for bass, bluegill or catfish. Ages 16 to 64 need an Illinois fishing license.',
+        'Pick teams and play a round of sand volleyball.'
+      ]
+    },
+    splash: {
+      name: 'Lakeview Park Splash Pad', addr: '200 Brianna Dr.', link: '/things-to-do.html#park-lakeview',
+      kinds: ['outdoors', 'do', 'treat'], kids: true, group: 'lakeview', season: [6, 8],
+      ideas: [
+        'Free, 8 AM to 10 PM. Bring towels and get soaked.',
+        'Cool off at the free splash pad, then dry off on the walking path around the pond.'
+      ]
+    },
+    legion: {
+      name: 'Legion Park', addr: '968 S. 4th St.', link: '/things-to-do.html#park-legion',
+      kinds: ['outdoors', 'do'], kids: true, group: 'legion',
+      ideas: [
+        'Play a round on the 9-hole disc golf course. Lowest score picks the next stop.',
+        'Three playground areas. Try to hit all three.',
+        'Take a walk on the paths and grab a bench for a breather.'
+      ]
+    },
+    pool: {
+      name: 'Watseka Swimming Pool', addr: '999 S. Legion St.', link: 'https://www.facebook.com/profile.php?id=61573923771000', external: true, linkLabel: 'Pool Updates',
+      kinds: ['outdoors', 'do'], kids: true, group: 'legion', season: [6, 8],
+      ideas: [
+        'Cool off for $5 a person. Check their Facebook page for hours.',
+        'Spend the afternoon at the pool. $5 daily entry.'
+      ]
+    },
+    lights: {
+      name: 'Drive-Thru Christmas Light Display', addr: '968 S. 4th St.', link: '/things-to-do.html#park-legion',
+      kinds: ['do', 'outdoors'], kids: true, group: 'legion', dates: [[11, 26], [1, 2]],
+      ideas: [
+        'Hosted by the Chamber at Legion Park, 5 to 10 PM. Free, with donations welcome at the end of the trail.',
+        'Turn up the Christmas music and cruise the lights at Legion Park. Free, 5 to 10 PM.',
+        'Pajamas on, hot cocoa in hand. Drive the lights at Legion Park, 5 to 10 PM.'
+      ]
+    },
+    kay: {
+      name: 'Kay Park', addr: 'W. Walnut St. (next to Casey\'s)', map: 'Kay Park, Watseka, IL', link: '/things-to-do.html#park-kay',
+      kinds: ['outdoors', 'do'], kids: true,
+      ideas: [
+        'A big playground with slides and swings, plus lots of grass to run.',
+        'Spread out a blanket on the big lawn and let the kids play.',
+        'Swing contest: who can go the highest?'
+      ]
+    },
+    donovan: {
+      name: 'Donovan Park', addr: 'S. 4th St.', map: 'Donovan Park, Watseka, IL', link: '/things-to-do.html#park-donovan',
+      kinds: ['outdoors', 'do'], kids: true,
+      ideas: [
+        'Two playgrounds, swings, slides and a merry-go-round. Who can stay on the longest?',
+        'The basketball hoops adjust, so even the littlest players can score.',
+        'Pack a picnic and spread out on the grass in this quiet neighborhood park.'
+      ]
+    },
+    peters: {
+      name: 'Peters Park', addr: 'N. 6th St. & Sheridan St.', link: '/things-to-do.html#park-peters',
+      kinds: ['outdoors', 'do'], kids: true,
+      ideas: [
+        'Bring rackets and play a few games on the tennis court.',
+        'Pack a picnic and grab a shady table.',
+        'Playground, ball field and plenty of shade on about 6 acres.'
+      ]
+    },
+    hubbard: {
+      name: 'Hubbard Park', addr: 'Chicago St. & Main St.', link: '/things-to-do.html#park-hubbard',
+      kinds: ['outdoors', 'do'], kids: true,
+      ideas: [
+        'Shoot some hoops on the basketball court. Play HORSE, loser buys the shakes.',
+        'Try out the brand-new playground.'
+      ]
+    },
     roff: {
       name: 'The Roff House Bed & Breakfast', addr: '', link: 'https://www.airbnb.com/rooms/39533310',
       kinds: ['stay'], kids: true, external: true,
@@ -183,11 +265,12 @@
       id: 'family', icon: '🎈', title: 'Family Fun Day',
       tagline: 'A full day the whole crew will love, from books and history to milkshakes.',
       stops: [
-        { when: 'Morning', place: ['market', 'library'] },
+        { when: 'Morning', place: ['market', 'lakeview'], tip: { lakeview: 'Walk the Story Walk around the pond and read this month\'s kids\' book, then climb the rock wall on the playground.' } },
         { when: 'Late Morning', place: ['library', 'gallery'], tip: { gallery: 'Everyone picks the piece they would hang in their bedroom.' } },
         { when: 'Lunch', place: 'monicals', tip: 'Let the kids pick the toppings. The house salad is a must for the grown-ups.' },
-        { when: 'Afternoon', place: 'museum', tip: 'Kids love the Native American artifacts. Open weekdays 10 to 4 and the first Sunday of the month, 1 to 4.' },
-        { when: 'Sweet Finish', place: 'steaknshake', tip: 'Hand-dipped milkshakes all around. Everyone tries a different flavor.' }
+        { when: 'Afternoon', place: ['splash', 'pool', 'kay', 'donovan'], tip: { splash: 'Cool off at the free splash pad at Lakeview Park. Bring towels!', pool: 'Spend the afternoon at the Watseka Swimming Pool. $5 a person.', kay: 'Burn off lunch on the big playground at Kay Park.', donovan: 'Burn off lunch on the merry-go-round and two playgrounds at Donovan Park.' } },
+        { when: 'Sweet Finish', place: 'steaknshake', tip: 'Hand-dipped milkshakes all around. Everyone tries a different flavor.' },
+        { when: 'After Dark', place: 'lights', tip: 'Pajamas on, Christmas music up. Drive through the lights at Legion Park, 5 to 10 PM. Free!' }
       ]
     },
     {
@@ -205,7 +288,9 @@
       tagline: 'Flowers, steak and wine. A small-town date night done right.',
       stops: [
         { when: 'Before', place: 'flowers', tip: 'Pick up a bouquet to kick the night off right.' },
+        { when: 'Golden Hour', place: 'lakeview', tip: 'Take a slow walk around the pond at Lakeview Park before dinner.' },
         { when: 'Dinner', place: 'trios', tip: 'Hand-cut steaks and a cocktail from the bar. Check their page for this week\'s specials.' },
+        { when: 'Holiday Bonus', place: 'lights', tip: 'Cruise the Drive-Thru Christmas Light Display at Legion Park, 5 to 10 PM. Free, with donations welcome.' },
         { when: 'After Dinner', place: 'bookish', tip: 'Share a bottle of wine and pick out a book for each other.' },
         { when: 'Make It a Weekend', place: 'roff', tip: 'Stay the night in a historic 1868 Victorian home. Book through Airbnb.' }
       ]
@@ -232,9 +317,23 @@
       ]
     },
     {
+      id: 'parks', icon: '\uD83C\uDF33', title: 'Park Hopper',
+      tagline: 'Playgrounds, a Story Walk, a merry-go-round, disc golf and a pond. All free, all outside.',
+      stops: [
+        { when: 'Morning', place: 'lakeview', tip: 'Walk the Story Walk around the pond, then hit the rock climbing wall.' },
+        { when: 'Cool Off', place: ['splash', 'pool'], tip: { splash: 'Free splash pad, right there at Lakeview. Bring towels.', pool: 'Head to the Watseka Swimming Pool. $5 a person.' } },
+        { when: 'Next Stop', place: 'kay', tip: 'A big playground with slides and swings, plus a huge lawn to run.' },
+        { when: 'Play Break', place: 'donovan', tip: 'Spin on the merry-go-round and try out both playgrounds.' },
+        { when: 'Lunch', place: 'steaknshake', tip: 'Burgers and shakes to refuel.' },
+        { when: 'Afternoon', place: 'legion', tip: 'Three playgrounds and a 9-hole disc golf course. Lowest score wins bragging rights.' },
+        { when: 'Last Stop', place: 'peters', tip: 'Bring rackets for the tennis court or a ball for the field.' }
+      ]
+    },
+    {
       id: 'gameday', icon: '🏈', title: 'Game Day Crew',
       tagline: 'BBQ, the big screen and a jukebox. Bring your loudest friends.',
       stops: [
+        { when: 'Warm Up', place: 'hubbard', tip: 'Shoot some hoops at Hubbard Park before the game. Loser buys the first round.' },
         { when: 'Fuel Up', place: 'topper', tip: 'Slow-smoked BBQ. Come hungry.' },
         { when: 'Kickoff', place: 'traditions', tip: 'Grab a seat in front of the 100-inch screen. Darts at halftime.' },
         { when: 'Last Round', place: 'silo', tip: 'Wind down downtown with a cold one on tap.' }
@@ -244,10 +343,10 @@
 
   /* Random guide pieces */
   var TEMPLATES = [
-    [{ when: 'Start Here', kinds: ['do', 'shop'] }, { when: 'Browse', kinds: ['shop'] }, { when: 'Grab a Bite', kinds: ['eat'] }, { when: 'End on a High Note', kinds: ['drink', 'treat'] }],
-    [{ when: 'Start With a Meal', kinds: ['eat'] }, { when: 'Explore', kinds: ['do'] }, { when: 'Wander', kinds: ['shop'] }, { when: 'Treat Yourself', kinds: ['treat', 'drink'] }],
+    [{ when: 'Start Here', kinds: ['do', 'shop', 'outdoors'] }, { when: 'Browse', kinds: ['shop'] }, { when: 'Grab a Bite', kinds: ['eat'] }, { when: 'End on a High Note', kinds: ['drink', 'treat'] }],
+    [{ when: 'Start With a Meal', kinds: ['eat'] }, { when: 'Get Outside', kinds: ['outdoors'] }, { when: 'Wander', kinds: ['shop'] }, { when: 'Treat Yourself', kinds: ['treat', 'drink'] }],
     [{ when: 'Kick It Off', kinds: ['pamper', 'shop'] }, { when: 'Lunch', kinds: ['eat'] }, { when: 'Afternoon', kinds: ['do', 'shop'] }, { when: 'Wind Down', kinds: ['drink', 'treat'] }],
-    [{ when: 'First Stop', kinds: ['shop'] }, { when: 'Second Stop', kinds: ['do'] }, { when: 'Third Stop', kinds: ['shop', 'pamper'] }, { when: 'Dinner', kinds: ['eat'] }]
+    [{ when: 'First Stop', kinds: ['shop'] }, { when: 'Second Stop', kinds: ['do', 'outdoors'] }, { when: 'Third Stop', kinds: ['shop', 'pamper'] }, { when: 'Dinner', kinds: ['eat'] }]
   ];
   var TITLES = [
     'The Walnut Street Wander', 'The Spontaneous Saturday', 'The Wild Card Day', 'The Hometown Shuffle',
@@ -276,15 +375,20 @@
   function rnd(n) { return Math.floor(Math.random() * n); }
 
   function inSeason(p) {
+    var d = new Date(), m = d.getMonth() + 1, md = m * 100 + d.getDate();
+    if (p.dates) {
+      var a = p.dates[0][0] * 100 + p.dates[0][1], b = p.dates[1][0] * 100 + p.dates[1][1];
+      return a <= b ? (md >= a && md <= b) : (md >= a || md <= b);
+    }
     if (!p.season) return true;
-    var m = new Date().getMonth() + 1;
     return m >= p.season[0] && m <= p.season[1];
   }
 
-  function poolFor(kinds, used, kidsOnly) {
+  function poolFor(kinds, used, kidsOnly, skip) {
     return Object.keys(PLACES).filter(function (id) {
       var p = PLACES[id];
       if (used.indexOf(id) !== -1 || !inSeason(p)) return false;
+      if (p.group && used.some(function (u) { return u !== skip && PLACES[u].group === p.group; })) return false;
       if (kidsOnly && !p.kids) return false;
       return p.kinds.some(function (k) { return kinds.indexOf(k) !== -1; });
     });
@@ -310,8 +414,8 @@
     return { kind: 'curated', id: g.id, icon: g.icon, title: g.title, tagline: g.tagline, stops: stops };
   }
 
-  function randomStop(slot, used, kidsOnly) {
-    var pool = poolFor(slot.kinds, used, kidsOnly);
+  function randomStop(slot, used, kidsOnly, skip) {
+    var pool = poolFor(slot.kinds, used, kidsOnly, skip);
     if (!pool.length) return null;
     var id = pick(pool);
     var idea = rnd(PLACES[id].ideas.length);
@@ -364,10 +468,14 @@
   var root, out, current;
 
   function mapUrl(stops) {
-    var addrs = stops.map(function (s) { return PLACES[s.id].addr; }).filter(Boolean);
+    var addrs = [];
+    stops.forEach(function (s) {
+      var p = PLACES[s.id], a = p.map || (p.addr ? p.addr + TOWN : '');
+      if (a && addrs[addrs.length - 1] !== a) addrs.push(a);
+    });
     if (!addrs.length) return '';
     return 'https://www.google.com/maps/dir/' + addrs.map(function (a) {
-      return encodeURIComponent(a + TOWN);
+      return encodeURIComponent(a);
     }).join('/') + '/';
   }
 
@@ -381,7 +489,7 @@
     if (p.addr) body.appendChild(el('div', 'gd-addr', p.addr + ', Watseka'));
     body.appendChild(el('p', 'gd-tip', s.tip));
     var actions = el('div', 'gd-stop-actions');
-    var a = el('a', 'gd-link', p.external ? 'Book a Stay' : 'View Details');
+    var a = el('a', 'gd-link', p.linkLabel || (p.external ? 'Book a Stay' : 'View Details'));
     a.href = p.link;
     if (p.external) { a.target = '_blank'; a.rel = 'noopener'; }
     actions.appendChild(a);
@@ -450,7 +558,7 @@
     var g = current;
     var slot = TEMPLATES[g.tpl][i] || { when: g.stops[i].when, kinds: PLACES[g.stops[i].id].kinds };
     var used = g.stops.map(function (s) { return s.id; });
-    var s = randomStop(slot, used, g.kidsOnly);
+    var s = randomStop(slot, used, g.kidsOnly, g.stops[i].id);
     if (!s) return;
     s.when = g.stops[i].when;
     g.stops[i] = s;

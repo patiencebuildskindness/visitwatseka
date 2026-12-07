@@ -32,6 +32,28 @@
   .po-ribbon-cta { flex: 0 0 auto; background: #fff; color: var(--amber); font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; padding: 12px 22px; border-radius: 6px; }
   .po-wrap { position: relative; z-index: 0; padding: 0 2.5rem; }
 
+  .pk-section { background: var(--green-pale); padding: 3rem 0 3.5rem; scroll-margin-top: 80px; }
+  .pk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; align-items: start; }
+  .pk-card { background: var(--paper); border: 1px solid var(--border); border-radius: 12px; padding: 1.3rem 1.4rem 1.2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.05); scroll-margin-top: 90px; }
+  .pk-card:target { outline: 3px solid var(--amber); outline-offset: 2px; }
+  .pk-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .pk-name { font-family: 'Playfair Display', serif; font-size: 1.35rem; color: var(--green-dark); margin: 0; }
+  .pk-free { flex: 0 0 auto; background: var(--green-dark); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 20px; }
+  .pk-aka { font-size: 12.5px; color: var(--ink-light); font-style: italic; }
+  .pk-where { font-size: 13.5px; font-weight: 700; color: var(--amber); margin-top: 2px; }
+  .pk-blurb { font-size: 14.5px; color: var(--ink-muted); line-height: 1.65; margin: 0.6rem 0 0.75rem; }
+  .pk-chips { list-style: none; padding: 0; margin: 0 0 0.85rem; display: flex; flex-wrap: wrap; gap: 6px; }
+  .pk-chips li { font-size: 12.5px; background: var(--green-pale); color: var(--green-dark); border-radius: 20px; padding: 4px 11px; font-weight: 700; }
+  .pk-holiday { background: var(--amber-pale); border: 1px solid var(--amber); border-radius: 10px; padding: 0.75rem 0.9rem; margin-bottom: 0.75rem; }
+  .pk-holiday[hidden] { display: none; }
+  .pk-holiday-title { font-weight: 700; color: var(--green-dark); font-size: 14.5px; }
+  .pk-holiday p { font-size: 13.5px; color: var(--ink-muted); margin: 0.25rem 0 0; line-height: 1.55; }
+  .pk-note { font-size: 13.5px; color: var(--ink-muted); line-height: 1.55; margin: 0 0 0.5rem; }
+  .pk-note strong { color: var(--ink); }
+  .pk-map { display: inline-block; margin-top: 0.35rem; font-size: 13px; font-weight: 700; }
+  .pk-cta { text-align: center; margin-top: 1.5rem; color: var(--ink-muted); font-size: 14.5px; }
+  .pk-cta a { font-weight: 700; }
+
   .ev-section { padding: 3rem 0 2rem; }
   .ev-carousel { position: relative; }
   .ev-status { text-align: center; color: var(--ink-muted); font-size: 15px; padding: 2.5rem 1rem; background: var(--paper); border: 1px dashed var(--border); border-radius: 12px; }
@@ -99,6 +121,7 @@
     .po-ribbon::before { left: -18px; } .po-ribbon::after { right: -18px; }
     .po-ribbon-title { font-size: 1.65rem; }
     .po-ribbon-sub { font-size: 16.5px; }
+    .pk-grid { grid-template-columns: 1fr; }
     .ev-card { flex-basis: 78%; }
     .ev-arrow { display: none !important; }
     .ev-modal { padding: 0; align-items: stretch; }
@@ -133,6 +156,7 @@
       <li><a href="/things-to-do.html" class="active">Things to Do</a>
         <ul class="nav-dropdown">
           <li><a href="/things-to-do.html">Community Events</a></li>
+          <li><a href="/things-to-do.html#parks">Parks</a></li>
           <li><a href="/plan-your-outing.html">Plan Your Outing</a></li>
         </ul>
       </li>
@@ -189,6 +213,72 @@
     </div>
 
     <p class="ev-cta">Hosting something in Watseka or anywhere in Iroquois County? <a href="#submit-event">Submit your event</a> and we'll add it to the list.</p>
+  </div>
+</section>
+
+<!-- ── PARKS ── -->
+<section class="pk-section" id="parks">
+  <div class="container">
+    <h2 class="section-title">Parks &amp; Outdoor Fun</h2>
+    <p class="section-subtitle">Every park in Watseka is free to visit. Playgrounds, a splash pad, fishing, disc golf, courts and plenty of room to run.</p>
+    <div class="pk-grid">
+      <article class="pk-card" id="park-lakeview">
+        <div class="pk-head"><h3 class="pk-name">Lakeview Park</h3><span class="pk-free">Free</span></div>
+        <div class="pk-where">200 Brianna Dr. (across from City Hall)</div>
+        <p class="pk-blurb">Watseka's do-it-all park. Stroll the path around the pond and follow the Story Walk, where the Watseka Public Library posts a new kids' book every month to read as you go.</p>
+        <ul class="pk-chips"><li>Playground with Climbing Wall</li><li>Free Splash Pad</li><li>Fishing Pond</li><li>Walking Path</li><li>Story Walk</li><li>Sand Volleyball</li><li>Outdoor Fitness Court</li><li>Pavilions</li><li>Restrooms (Seasonal)</li></ul>
+        <p class="pk-note"><strong>Splash Pad</strong> Free, 8 AM to 10 PM in warm weather.</p>
+        <p class="pk-note"><strong>Fishing</strong> Largemouth bass, bluegill and channel catfish, restocked often by the city. Ages 16 to 64 need a valid Illinois fishing license. Please follow the posted limits.</p>
+        <p class="pk-note"><strong>Pavilions</strong> Reserve through City Hall at <a href="tel:+18154326825">(815) 432-6825</a>.</p>
+        <p class="pk-note"><strong>Coming Soon</strong> A pickleball court and an amphitheater. Restrooms are closed for the winter.</p>
+        <a class="pk-map" href="https://www.google.com/maps/search/?api=1&query=200%20Brianna%20Dr%2C%20Watseka%2C%20IL%2060970" target="_blank" rel="noopener">Get Directions &rsaquo;</a>
+      </article>
+      <article class="pk-card" id="park-legion">
+        <div class="pk-head"><h3 class="pk-name">Legion Park</h3><span class="pk-free">Free</span></div>
+        <div class="pk-where">968 S. 4th St.</div>
+        <p class="pk-blurb">A big park with something for everyone: three playground areas, a 9-hole disc golf course, walking paths and benches throughout. Home of the Watseka Family Festival every summer.</p>
+        <ul class="pk-chips"><li>3 Playgrounds</li><li>9-Hole Disc Golf</li><li>Baseball Field</li><li>Walking Paths</li><li>Picnic Areas</li><li>Swimming Pool</li><li>Legion Halls for Rent</li></ul>
+        <div class="pk-holiday" data-from="11-26" data-to="01-02">
+          <div class="pk-holiday-title">&#127876; Drive-Thru Christmas Light Display</div>
+          <p>November 26 to January 2, 5 to 10 PM. Hosted by the Watseka Area Chamber of Commerce. Free, with donations welcome at the end of the trail.</p>
+        </div>
+        <p class="pk-note"><strong>Swimming Pool</strong> Watseka Swimming Pool, 999 S. Legion St. $5 daily entry, open in summer. <a href="https://www.facebook.com/profile.php?id=61573923771000" target="_blank" rel="noopener">Pool updates on Facebook</a>.</p>
+        <p class="pk-note"><strong>Legion Halls</strong> Rent a hall for parties, meetings and gatherings. Contact Darla at <a href="tel:+19257832032">(925) 783-2032</a>.</p>
+        <a class="pk-map" href="https://www.google.com/maps/search/?api=1&query=968%20S%204th%20St%2C%20Watseka%2C%20IL%2060970" target="_blank" rel="noopener">Get Directions &rsaquo;</a>
+      </article>
+      <article class="pk-card" id="park-kay">
+        <div class="pk-head"><h3 class="pk-name">Kay Park</h3><span class="pk-free">Free</span></div>
+        <div class="pk-where">W. Walnut St. (next to Casey&#39;s)</div>
+        <p class="pk-blurb">A large playground with slides and swing sets, plus a big grassy lawn with plenty of room to run.</p>
+        <ul class="pk-chips"><li>Large Playground</li><li>Slides & Swings</li><li>Big Lawn</li><li>Large Pavilion</li></ul>
+        <p class="pk-note"><strong>Pavilion</strong> Reserve through City Hall at <a href="tel:+18154326825">(815) 432-6825</a>.</p>
+        <a class="pk-map" href="https://www.google.com/maps/search/?api=1&query=Kay%20Park%2C%20Watseka%2C%20IL" target="_blank" rel="noopener">Get Directions &rsaquo;</a>
+      </article>
+      <article class="pk-card" id="park-donovan">
+        <div class="pk-head"><h3 class="pk-name">Donovan Park</h3><span class="pk-free">Free</span></div>
+        <div class="pk-where">S. 4th St.</div>
+        <p class="pk-blurb">Nestled in a quiet neighborhood, with two playgrounds, a merry-go-round and a basketball court with adjustable hoops, so little ones can shoot too. Grab a bench or spread a picnic on the grass.</p>
+        <ul class="pk-chips"><li>2 Playgrounds</li><li>Swings</li><li>Merry-Go-Round</li><li>Slides</li><li>Adjustable Basketball Hoops</li><li>Benches</li><li>Picnic Lawn</li></ul>
+        <a class="pk-map" href="https://www.google.com/maps/search/?api=1&query=Donovan%20Park%2C%20Watseka%2C%20IL" target="_blank" rel="noopener">Get Directions &rsaquo;</a>
+      </article>
+      <article class="pk-card" id="park-peters">
+        <div class="pk-head"><h3 class="pk-name">Peters Park</h3><span class="pk-free">Free</span></div>
+        <div class="pk-where">N. 6th St. & Sheridan St.</div>
+        <p class="pk-blurb">About 6 acres with plenty of shade, a ball field, a tennis court and a playground. Great for a picnic.</p>
+        <ul class="pk-chips"><li>Baseball Field</li><li>Tennis Court</li><li>Playground</li><li>Picnic Tables</li><li>Open Lawn</li><li>Wheelchair Accessible</li></ul>
+        <p class="pk-note"><strong>Accessibility</strong> Wheelchair-accessible entrance and parking lot.</p>
+        <a class="pk-map" href="https://www.google.com/maps/search/?api=1&query=Peters%20Park%2C%20Watseka%2C%20IL" target="_blank" rel="noopener">Get Directions &rsaquo;</a>
+      </article>
+      <article class="pk-card" id="park-hubbard">
+        <div class="pk-head"><h3 class="pk-name">Hubbard Park</h3><span class="pk-free">Free</span></div>
+        <div class="pk-aka">Also called West Side Park</div>
+        <div class="pk-where">Chicago St. & Main St.</div>
+        <p class="pk-blurb">A neighborhood park on the west side of town with a brand-new playground and a basketball court.</p>
+        <ul class="pk-chips"><li>New Playground</li><li>Basketball Court</li></ul>
+        <a class="pk-map" href="https://www.google.com/maps/search/?api=1&query=Chicago%20St%20%26%20Main%20St%2C%20Watseka%2C%20IL%2060970" target="_blank" rel="noopener">Get Directions &rsaquo;</a>
+      </article>
+    </div>
+    <p class="pk-cta">Want a whole day outside? Try the <a href="/plan-your-outing.html#guide=parks">Park Hopper guide</a>.</p>
   </div>
 </section>
 
@@ -374,5 +464,13 @@
 
 <script src="/js/main.js"></script>
 <script src="/js/events.js"></script>
+<script>
+  // Holiday callouts show from November 1 until their end date.
+  document.querySelectorAll('.pk-holiday').forEach(function (b) {
+    var d = new Date(), md = (d.getMonth() + 1) * 100 + d.getDate();
+    var to = +b.dataset.to.replace('-', '');
+    b.hidden = !(md >= 1101 || md <= to);
+  });
+</script>
 </body>
 </html>
