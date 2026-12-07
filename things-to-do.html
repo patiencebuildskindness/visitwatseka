@@ -7,12 +7,31 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
 <title>Things to Do | Visit Watseka, Illinois</title>
-<meta name="description" content="Discover things to do in Watseka, Illinois. See upcoming community events around town or submit your own.">
+<meta name="description" content="Discover things to do in Watseka, Illinois. See upcoming community events, plan your outing with a ready-made guide or a random one, or submit your own event.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css">
 <style>
+  .po-ribbon { position: relative; display: flex; align-items: center; text-align: center; gap: 1.5rem; max-width: 1100px; margin: 2.5rem auto 0; padding: 1.6rem 2.4rem; background: var(--amber); color: #fff; text-decoration: none; box-shadow: 0 10px 28px rgba(201,125,16,0.3); }
+  .po-ribbon::before, .po-ribbon::after { content: ''; position: absolute; top: 14px; bottom: -14px; width: 40px; background: #9A5F0B; z-index: -1; }
+  .po-ribbon::before { left: -26px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 38% 50%); }
+  .po-ribbon::after { right: -26px; clip-path: polygon(0 0, 100% 0, 62% 50%, 100% 100%, 0 100%); }
+  .po-ribbon:hover { color: #fff; }
+  .po-wrap:hover { animation: po-bounce 0.6s ease; }
+  @keyframes po-bounce { 0%, 100% { transform: translateY(0); } 30% { transform: translateY(-8px); } 55% { transform: translateY(0); } 75% { transform: translateY(-3px); } }
+  .po-shine { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,0.45) 50%, transparent 65%) no-repeat; background-size: 60% 100%; background-position: -150% 0; animation: po-shine 4.5s ease-in-out 1s infinite; }
+  @keyframes po-shine { 0% { background-position: -150% 0; } 35%, 100% { background-position: 250% 0; } }
+  .po-ribbon-text, .po-ribbon-cta { position: relative; }
+  .po-arrow { display: inline-block; animation: po-nudge 1.6s ease-in-out infinite; }
+  @keyframes po-nudge { 0%, 60%, 100% { transform: translateX(0); } 30% { transform: translateX(5px); } }
+  @media (prefers-reduced-motion: reduce) { .po-wrap:hover, .po-shine, .po-arrow { animation: none; } }
+  .po-ribbon-text { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .po-ribbon-title { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; line-height: 1.15; }
+  .po-ribbon-sub { font-size: 18px; opacity: 0.95; line-height: 1.5; }
+  .po-ribbon-cta { flex: 0 0 auto; background: #fff; color: var(--amber); font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; padding: 12px 22px; border-radius: 6px; }
+  .po-wrap { position: relative; z-index: 0; padding: 0 2.5rem; }
+
   .ev-section { padding: 3rem 0 2rem; }
   .ev-carousel { position: relative; }
   .ev-status { text-align: center; color: var(--ink-muted); font-size: 15px; padding: 2.5rem 1rem; background: var(--paper); border: 1px dashed var(--border); border-radius: 12px; }
@@ -72,7 +91,14 @@
   input[type="time"] { width: 100%; padding: 9px 12px; border: 1.5px solid var(--border); border-radius: 6px; font-family: 'Lato', sans-serif; font-size: 14px; color: var(--ink); background: #fff; }
   input[type="time"]:focus { outline: none; border-color: var(--border-focus); box-shadow: 0 0 0 3px rgba(45,106,48,0.12); }
 
+
   @media (max-width: 720px) {
+    .po-wrap { padding: 0 1.75rem; }
+    .po-ribbon { flex-direction: column; gap: 0.75rem; padding: 1.5rem 1.25rem; margin-top: 1.75rem; }
+    .po-ribbon::before, .po-ribbon::after { width: 28px; top: 10px; bottom: -10px; }
+    .po-ribbon::before { left: -18px; } .po-ribbon::after { right: -18px; }
+    .po-ribbon-title { font-size: 1.65rem; }
+    .po-ribbon-sub { font-size: 16.5px; }
     .ev-card { flex-basis: 78%; }
     .ev-arrow { display: none !important; }
     .ev-modal { padding: 0; align-items: stretch; }
@@ -104,7 +130,12 @@
           <li><a href="/farmers-market/vendors.html">Meet Your Vendors</a></li>
         </ul>
       </li>
-      <li><a href="/things-to-do.html" class="active">Things to Do</a></li>
+      <li><a href="/things-to-do.html" class="active">Things to Do</a>
+        <ul class="nav-dropdown">
+          <li><a href="/things-to-do.html">Community Events</a></li>
+          <li><a href="/plan-your-outing.html">Plan Your Outing</a></li>
+        </ul>
+      </li>
       <li><a href="/places-to-go.html">Places to Go</a></li>
       <li><a href="/news.html">News & Development</a></li>
       <li><a href="/contact.html">Contact</a></li>
@@ -130,6 +161,18 @@
 <div class="page-header">
   <h1>Things to Do</h1>
   <h2>Events, Activities & Attractions in Watseka & Iroquois County</h2>
+</div>
+
+<div class="po-wrap">
+<!-- ── PLAN YOUR OUTING RIBBON ── -->
+<a class="po-ribbon" href="/plan-your-outing.html">
+  <span class="po-shine" aria-hidden="true"></span>
+  <span class="po-ribbon-text">
+    <span class="po-ribbon-title">Plan Your Outing</span>
+    <span class="po-ribbon-sub">Family Fun Day, Girls' Night Out, Date Night and more, or let us surprise you with a random adventure.</span>
+  </span>
+  <span class="po-ribbon-cta">Let's Go <span class="po-arrow">&rsaquo;</span></span>
+</a>
 </div>
 
 <!-- ── UPCOMING EVENTS ── -->
@@ -303,7 +346,12 @@
           <li><a href="/farmers-market/vendors.html">Meet Your Vendors</a></li>
         </ul>
       </li>
-        <li><a href="/things-to-do.html">Things to Do</a></li>
+        <li><a href="/things-to-do.html">Things to Do</a>
+        <ul class="nav-dropdown">
+          <li><a href="/things-to-do.html">Community Events</a></li>
+          <li><a href="/plan-your-outing.html">Plan Your Outing</a></li>
+        </ul>
+      </li>
         <li><a href="/hubbard-trail-days.html">Hubbard Trail Days</a></li>
         <li><a href="/places-to-go.html">Places to Go</a></li>
         <li><a href="/news.html">News & Development</a></li>

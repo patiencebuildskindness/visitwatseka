@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+<title>Plan Your Outing | Visit Watseka, Illinois</title>
+<meta name="description" content="Plan a day out in Watseka, Illinois. Pick a ready-made guide like Family Fun Day or Date Night, or let us surprise you with a random one.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<style>
+  .gd-section { background: var(--amber-pale); padding: 3rem 0 3.5rem; scroll-margin-top: 80px; }
+  .gd-surprise { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; flex-wrap: wrap; background: var(--green-dark); color: #fff; border-radius: 14px; padding: 1.4rem 1.6rem; margin-bottom: 1.25rem; box-shadow: 0 6px 20px rgba(30,70,32,0.18); }
+  .gd-surprise-text { display: flex; flex-direction: column; gap: 4px; flex: 1 1 300px; }
+  .gd-surprise-title { font-family: 'Playfair Display', serif; font-size: 1.45rem; font-weight: 700; }
+  .gd-surprise-sub { font-size: 14.5px; opacity: 0.88; line-height: 1.5; }
+  .gd-surprise-ctrl { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .gd-surprise-ctrl .btn { font-size: 15px; }
+  .gd-kids { display: flex; align-items: center; gap: 6px; font-size: 13.5px; cursor: pointer; text-transform: none; letter-spacing: 0; font-weight: 400; color: #fff; margin: 0; }
+  .gd-kids input { width: 16px; height: 16px; accent-color: var(--amber); }
+  .gd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  .gd-grid .gd-card { display: flex; flex-direction: column; gap: 4px; text-align: left; background: var(--paper); border: 2px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem 1.1rem; cursor: pointer; font: inherit; color: inherit; transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s; }
+  .gd-grid .gd-card:hover { transform: translateY(-2px); border-color: var(--amber); box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
+  .gd-grid .gd-card.active { border-color: var(--green-dark); background: var(--green-pale); }
+  .gd-card:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+  .gd-card-icon { font-size: 1.7rem; line-height: 1; margin-bottom: 4px; }
+  .gd-card-title { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--green-dark); }
+  .gd-card-tag { font-size: 13.5px; color: var(--ink-muted); line-height: 1.45; }
+
+  .gd-out { margin-top: 2rem; background: var(--paper); border: 1px solid var(--border); border-radius: 14px; padding: 1.75rem 1.75rem 1.5rem; box-shadow: 0 8px 24px rgba(0,0,0,0.07); scroll-margin-top: 90px; }
+  .gd-out[hidden] { display: none; }
+  .gd-out-head { text-align: center; margin-bottom: 1.5rem; }
+  .gd-out-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); }
+  .gd-out-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--green-dark); margin: 0.2rem 0 0.35rem; line-height: 1.2; }
+  .gd-out-tag { color: var(--ink-muted); font-size: 15px; margin: 0 auto; max-width: 560px; }
+  .gd-stops { list-style: none; margin: 0 auto; padding: 0; max-width: 640px; }
+  .gd-stop { position: relative; display: flex; gap: 14px; padding-bottom: 1.4rem; }
+  .gd-stop:not(:last-child)::before { content: ''; position: absolute; left: 17px; top: 38px; bottom: 4px; border-left: 2px dashed var(--border); }
+  .gd-num { flex: 0 0 36px; height: 36px; border-radius: 50%; background: var(--green-dark); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 15px; }
+  .gd-stop-body { flex: 1; min-width: 0; padding-top: 2px; }
+  .gd-when { font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
+  .gd-name { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--green-dark); line-height: 1.3; }
+  .gd-addr { font-size: 13px; color: var(--ink-light); }
+  .gd-tip { font-size: 14.5px; color: var(--ink-muted); line-height: 1.6; margin: 0.35rem 0 0.5rem; }
+  .gd-stop-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .gd-link { font-size: 13px; font-weight: 700; }
+  .gd-swap { background: none; border: 1px solid var(--border); border-radius: 20px; padding: 4px 12px; font: inherit; font-size: 12.5px; color: var(--ink-muted); cursor: pointer; }
+  .gd-swap:hover { border-color: var(--amber); color: var(--amber); }
+  .gd-fresh .gd-stop-body { animation: gd-pop 0.5s ease; }
+  @keyframes gd-pop { from { opacity: 0; transform: translateX(8px); } to { opacity: 1; transform: none; } }
+  .gd-out-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 0.5rem; }
+  .gd-out-actions .btn { padding: 11px 22px; }
+  .gd-back { text-align: center; margin: 2rem 0 3rem; font-weight: 700; }
+  .gd-note { text-align: center; font-size: 12.5px; color: var(--ink-light); margin-top: 1rem; }
+
+  @media (max-width: 720px) {
+    .gd-surprise { flex-direction: column; align-items: stretch; text-align: center; }
+    .gd-out { padding: 1.4rem 1rem 1.25rem; }
+    .gd-out-actions .btn { flex: 1 1 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav-wrap">
+    <a href="/" class="nav-logo">
+      <img src="/images/logo-visitwatseka.png" alt="Downtown Watseka Farmers Market Logo">
+      <div class="nav-logo-text">Visit Watseka<span>Watseka, Illinois</span></div>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/farmers-market/">Farmers' Market</a>
+        <ul class="nav-dropdown">
+          <li><a href="/farmers-market/plan-your-visit.html">Plan Your Visit</a></li>
+          <li><a href="/farmers-market/faq.html">Vendor FAQ</a></li>
+          <li><a href="/farmers-market/vendor-application.html">Vendor Application</a></li>
+          <li><a href="/farmers-market/sponsorship.html">Sponsor the Market</a></li>
+          <li><a href="/farmers-market/band-application.html">Band Application</a></li>
+          <li><a href="/farmers-market/policies.html">Policies & Procedures</a></li>
+          <li><a href="/farmers-market/vendors.html">Meet Your Vendors</a></li>
+        </ul>
+      </li>
+      <li><a href="/things-to-do.html" class="active">Things to Do</a>
+        <ul class="nav-dropdown">
+          <li><a href="/things-to-do.html">Community Events</a></li>
+          <li><a href="/plan-your-outing.html">Plan Your Outing</a></li>
+        </ul>
+      </li>
+      <li><a href="/places-to-go.html">Places to Go</a></li>
+      <li><a href="/news.html">News & Development</a></li>
+      <li><a href="/contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-search">
+    <button class="nav-search-btn" type="button" aria-label="Search businesses" aria-expanded="false">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+    </button>
+    <form class="nav-search-form" action="/places-to-go.html" method="get" role="search">
+      <input type="search" name="q" placeholder="Search businesses&hellip;" aria-label="Search businesses">
+      <button type="submit">Go</button>
+    </form>
+  </div>
+</nav>
+</header>
+<a class="htd-bar" href="/hubbard-trail-days.html">
+  <span class="htd-bar-title">Hubbard Trail Days</span>
+  <span class="htd-bar-when">Saturday, September 12 &middot; 11 AM &ndash; 5 PM &middot; Downtown Watseka</span>
+  <span class="htd-bar-cta">See Details</span>
+</a>
+
+
+<div class="page-header">
+  <h1>Plan Your Outing</h1>
+  <h2>Ready-Made Guides & Random Adventures Around Watseka</h2>
+</div>
+
+<!-- ── GUIDE GENERATOR ── -->
+<section class="gd-section" id="guides">
+  <div class="container">
+    <h2 class="section-title">Pick a Guide</h2>
+    <p class="section-subtitle">Pick a ready-made guide, or let us surprise you with a random day out around Watseka.</p>
+
+    <div class="gd-surprise-wrap">
+      <div class="gd-surprise" data-guide="random">
+        <div class="gd-surprise-text">
+          <span class="gd-surprise-title">Feeling adventurous?</span>
+          <span class="gd-surprise-sub">Roll the dice for a random guide with a fun twist. Don't like a stop? Swap it.</span>
+        </div>
+        <div class="gd-surprise-ctrl">
+          <button type="button" class="btn btn-primary gd-card" id="gd-surprise" data-guide="random">&#127922; Surprise Me</button>
+          <label class="gd-kids"><input type="checkbox" id="gd-kids"> Bringing kids</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="gd-grid" id="gd-grid"></div>
+
+    <div class="gd-out" id="gd-out" hidden aria-live="polite"></div>
+  </div>
+</section>
+
+<p class="gd-back"><a href="/things-to-do.html">&larr; Back to upcoming community events</a></p>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand"><img src="/images/logo-visitwatseka.png" alt="Logo"><div class="footer-brand-name">Visit Watseka</div></div>
+      <p class="footer-tagline">Preserving small-town charm and growing community, one day at a time.</p>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/profile.php?id=61574346598973" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+        <a href="https://www.instagram.com/dtwatsekafarmersmarket/" target="_blank" rel="noopener" aria-label="Instagram">ig</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-heading">Explore</div>
+      <ul class="footer-links">
+        <li><a href="/farmers-market/">Farmers' Market</a>
+        <ul class="nav-dropdown">
+          <li><a href="/farmers-market/plan-your-visit.html">Plan Your Visit</a></li>
+          <li><a href="/farmers-market/faq.html">Vendor FAQ</a></li>
+          <li><a href="/farmers-market/vendor-application.html">Vendor Application</a></li>
+          <li><a href="/farmers-market/sponsorship.html">Sponsor the Market</a></li>
+          <li><a href="/farmers-market/band-application.html">Band Application</a></li>
+          <li><a href="/farmers-market/policies.html">Policies & Procedures</a></li>
+          <li><a href="/farmers-market/vendors.html">Meet Your Vendors</a></li>
+        </ul>
+      </li>
+        <li><a href="/things-to-do.html">Things to Do</a>
+        <ul class="nav-dropdown">
+          <li><a href="/things-to-do.html">Community Events</a></li>
+          <li><a href="/plan-your-outing.html">Plan Your Outing</a></li>
+        </ul>
+      </li>
+        <li><a href="/hubbard-trail-days.html">Hubbard Trail Days</a></li>
+        <li><a href="/places-to-go.html">Places to Go</a></li>
+        <li><a href="/news.html">News & Development</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Farmers' Market</div>
+      <ul class="footer-links">
+        <li><a href="/farmers-market/vendor-application.html">Vendor Application</a></li>
+        <li><a href="/farmers-market/sponsorship.html">Sponsor the Market</a></li>
+        <li><a href="/farmers-market/band-application.html">Band Application</a></li>
+        <li><a href="/farmers-market/policies.html">Policies & Procedures</a></li>
+        <li><a href="/farmers-market/vendors.html">Meet Your Vendors</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">&copy; 2026 Visit Watseka &middot; Downtown Watseka Farmers Market &middot; 501(c)(3) Nonprofit &middot; Watseka, Illinois</div>
+</footer>
+
+<script src="/js/main.js"></script>
+<script src="/js/guides.js"></script>
+</body>
+</html>
