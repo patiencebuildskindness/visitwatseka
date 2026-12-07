@@ -204,11 +204,14 @@ a:hover { color: var(--green-dark); }
   }
   .nav-links li:hover .nav-dropdown { display: none; }
   .nav-links li.dropdown-open .nav-dropdown { display: block; }
+  .nav-links .nav-dropdown-home { display: block; }
   .nav-dropdown li a {
     padding-left: 2.5rem !important;
     font-size: 13px !important;
   }
 }
+
+.nav-dropdown-home { display: none; }
 
 /* ── SITE FOOTER ── */
 .site-footer {

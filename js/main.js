@@ -6,6 +6,22 @@ document.addEventListener('DOMContentLoaded', function() {
   const toggle = document.querySelector('.nav-toggle');
   const navLinks = document.querySelector('.nav-links');
 
+  // On mobile, tapping a menu item with a dropdown only opens the dropdown,
+  // so add a link to the parent page itself at the top of each dropdown.
+  // Hidden on desktop, where the parent link goes straight to its page.
+  document.querySelectorAll('.nav-links > li').forEach(function(li) {
+    var dd = li.querySelector(':scope > .nav-dropdown');
+    var main = li.querySelector(':scope > a');
+    if (!dd || !main) return;
+    var item = document.createElement('li');
+    item.className = 'nav-dropdown-home';
+    var a = document.createElement('a');
+    a.href = main.getAttribute('href');
+    a.textContent = main.textContent.trim() + ' Home';
+    item.appendChild(a);
+    dd.insertBefore(item, dd.firstChild);
+  });
+
   // Mobile nav toggle
   if (toggle && navLinks) {
     toggle.addEventListener('click', function() {
