@@ -195,7 +195,7 @@
       tagline: 'Nails, a little shopping, a great dinner and a glass of wine to end the night.',
       stops: [
         { when: 'Get Ready', place: 'xo', tip: 'Start with fresh nails. Call ahead so they can fit your whole group in.' },
-        { when: 'Browse', place: ['marys', 'simply'], tip: 'Wander and treasure hunt together. Everyone finds one thing for under $10.' },
+        { when: 'Browse', place: ['harbor', 'simply'], tip: 'Wander and treasure hunt together, and every purchase supports Harbor House. Everyone finds one thing for under $10.' },
         { when: 'Dinner', place: 'trios', tip: 'Order a round of specialty cocktails and split dessert.' },
         { when: 'Nightcap', place: 'bookish', tip: 'Wind down with a glass of wine and a cozy corner. Everyone leaves with a book recommendation.' }
       ]
