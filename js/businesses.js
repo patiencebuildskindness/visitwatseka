@@ -147,6 +147,46 @@ var BUSINESS_API_URL = 'https://script.google.com/macros/s/AKfycbwTDH8nIEx15IzDb
     return card;
   }
 
+  // Facebook "share" links (facebook.com/share/...) can't be embedded, so
+  // map those businesses to their real page here. Key = business name.
+  var FB_PAGES = {
+    'willow ridge farm': 'https://www.facebook.com/61560676702929'
+  };
+
+  function fbPageFor(b) {
+    var mapped = FB_PAGES[norm(b.name)];
+    if (mapped) return mapped;
+    if (b.facebook && !/facebook\.com\/share\//.test(b.facebook)) return b.facebook;
+    return '';
+  }
+
+  // Latest posts feed inside the highlighted farm stand tile. Facebook's
+  // plugin needs pixel sizes (width 180 to 500), so size it to the space.
+  function addFeed(card, page) {
+    var feed = el('div', 'farm-feed');
+    var label = el('div', 'farm-feed-label');
+    label.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877F2" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v2.9h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>Latest From Facebook';
+    feed.appendChild(label);
+    var box = el('div', 'farm-feed-frame');
+    feed.appendChild(box);
+    card.appendChild(feed);
+
+    var lastW = 0, lastH = 0, timer;
+    function load() {
+      var w = Math.max(180, Math.min(500, Math.floor(box.clientWidth)));
+      var h = Math.max(280, Math.floor(box.clientHeight));
+      if (Math.abs(w - lastW) < 20 && Math.abs(h - lastH) < 20) return;
+      lastW = w; lastH = h;
+      box.innerHTML = '<iframe title="Latest Facebook posts" loading="lazy" scrolling="no" allowfullscreen="true" ' +
+        'allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" ' +
+        'style="width:' + w + 'px;height:' + h + 'px" src="https://www.facebook.com/plugins/page.php?href=' +
+        encodeURIComponent(page) + '&tabs=timeline&width=' + w + '&height=' + h +
+        '&small_header=true&adapt_container_width=true&hide_cover=true&show_facepile=false"></iframe>';
+    }
+    requestAnimationFrame(function () { requestAnimationFrame(load); });
+    window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(load, 400); });
+  }
+
   function addFarmStands(list) {
     var grid = document.getElementById('farm-grid');
     if (!grid) return;
@@ -156,8 +196,11 @@ var BUSINESS_API_URL = 'https://script.google.com/macros/s/AKfycbwTDH8nIEx15IzDb
     // the "Explore More Farm Stands" button.
     var feature = document.getElementById('farm-feature');
     if (feature) {
-      feature.appendChild(farmCard(farms[0]));
+      var top = farmCard(farms[0]);
+      feature.appendChild(top);
       feature.hidden = false;
+      var page = fbPageFor(farms[0]);
+      if (page) addFeed(top, page);
       farms = farms.slice(1);
     }
     farms.forEach(function (b) { grid.appendChild(farmCard(b)); });
