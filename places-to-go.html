@@ -177,19 +177,60 @@
   .dir-add-cta { font-size: 14px; color: var(--ink-muted); margin: -0.5rem 0 1.25rem; }
   .dir-add-cta a { color: var(--green-mid); font-weight: 700; }
 
-  /* FARM STANDS */
-  .farm-section { background: var(--green-pale); border-top: 3px solid var(--green-light); border-bottom: 1px solid var(--border); padding: 3.5rem 1.5rem; margin-top: 3rem; }
-  .farm-inner { max-width: 1060px; margin: 0 auto; }
-  .farm-section .cards-grid { padding-bottom: 0; }
-  .farm-section .cards-grid[hidden], .farm-empty[hidden] { display: none; }
-  .farm-section .biz-card { border-color: var(--green-light); }
-  .farm-empty { background: var(--paper); border: 1.5px dashed var(--green-light); border-radius: 12px; padding: 2rem 1.5rem; text-align: center; }
+  /* FARM STANDS + PARKS SPLIT */
+  .split-section { background: var(--green-pale); border-top: 3px solid var(--green-light); border-bottom: 1px solid var(--border); padding: 3.5rem 1.5rem; margin-top: 3rem; }
+  .split-inner { max-width: 1060px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: stretch; }
+  .split-col { display: flex; flex-direction: column; scroll-margin-top: 90px; }
+  .split-col + .split-col { border-left: 1px solid var(--green-light); padding-left: 2rem; }
+  .split-col .section-sub { margin-bottom: 1.1rem; }
+  .split-col > .pk-card, .split-col > #farm-feature, .split-col > .farm-empty { flex: 1; }
+  #farm-feature .biz-card { height: 100%; border-color: var(--green-light); }
+  #farm-feature[hidden], .split-panel[hidden], .split-more[hidden] { display: none; }
+  .split-more { margin-top: 1rem; width: 100%; background: var(--green-dark); color: #fff; border: none; border-radius: 8px; padding: 0.85rem 1rem; font-family: 'Lato', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; cursor: pointer; transition: background 0.15s; }
+  .split-more:hover { background: var(--green-mid); }
+  .split-more[aria-expanded="true"] { background: var(--amber); }
+  .split-panel { max-width: 1060px; margin: 2rem auto 0; background: rgba(255,255,255,0.55); border: 1px solid var(--green-light); border-radius: 12px; padding: 1.25rem 1.25rem 1.5rem; scroll-margin-top: 90px; }
+  .split-panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+  .split-panel-head h3 { font-family: 'Playfair Display', serif; font-size: 1.35rem; color: var(--green-dark); }
+  .split-close { background: var(--paper); border: 1px solid var(--border); border-radius: 50%; width: 34px; height: 34px; font-size: 20px; line-height: 1; color: var(--ink-muted); cursor: pointer; }
+  .split-close:hover { background: var(--green-dark); color: #fff; border-color: var(--green-dark); }
+  .split-panel .cards-grid { padding-bottom: 0; }
+  .split-panel .biz-card { border-color: var(--green-light); }
+  .farm-empty { background: var(--paper); border: 1.5px dashed var(--green-light); border-radius: 12px; padding: 2rem 1.5rem; text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+  .farm-empty[hidden] { display: none; }
   .farm-empty h3 { font-family: 'Playfair Display', serif; font-size: 1.35rem; color: var(--green-dark); margin-bottom: 0.4rem; }
-  .farm-empty p { font-size: 14.5px; color: var(--ink-muted); max-width: 560px; margin: 0 auto 1.25rem; line-height: 1.7; }
+  .farm-empty p { font-size: 14.5px; color: var(--ink-muted); max-width: 420px; margin: 0 auto 1.25rem; line-height: 1.7; }
   .farm-empty .btn { background: var(--green-dark); color: #fff; }
   .farm-empty .btn:hover { background: var(--green-mid); }
   .farm-foot { font-size: 13.5px; color: var(--ink-muted); margin-top: 1.25rem; }
   .farm-foot a { color: var(--green-mid); font-weight: 700; }
+  @media (max-width: 820px) {
+    .split-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .split-col + .split-col { border-left: none; padding-left: 0; border-top: 1px solid var(--green-light); padding-top: 2.5rem; }
+    .pk-grid { grid-template-columns: 1fr; }
+  }
+
+  /* PARK CARDS */
+  .pk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; align-items: start; }
+  .pk-card { background: var(--paper); border: 1px solid var(--border); border-radius: 12px; padding: 1.3rem 1.4rem 1.2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.05); scroll-margin-top: 90px; }
+  .pk-card:target { outline: 3px solid var(--amber); outline-offset: 2px; }
+  .pk-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .pk-name { font-family: 'Playfair Display', serif; font-size: 1.35rem; color: var(--green-dark); margin: 0; }
+  .pk-free { flex: 0 0 auto; background: var(--green-dark); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 20px; }
+  .pk-aka { font-size: 12.5px; color: var(--ink-light); font-style: italic; }
+  .pk-where { font-size: 13.5px; font-weight: 700; color: var(--amber); margin-top: 2px; }
+  .pk-blurb { font-size: 14.5px; color: var(--ink-muted); line-height: 1.65; margin: 0.6rem 0 0.75rem; }
+  .pk-chips { list-style: none; padding: 0; margin: 0 0 0.85rem; display: flex; flex-wrap: wrap; gap: 6px; }
+  .pk-chips li { font-size: 12.5px; background: var(--green-pale); color: var(--green-dark); border-radius: 20px; padding: 4px 11px; font-weight: 700; }
+  .pk-holiday { background: var(--amber-pale); border: 1px solid var(--amber); border-radius: 10px; padding: 0.75rem 0.9rem; margin-bottom: 0.75rem; }
+  .pk-holiday[hidden] { display: none; }
+  .pk-holiday-title { font-weight: 700; color: var(--green-dark); font-size: 14.5px; }
+  .pk-holiday p { font-size: 13.5px; color: var(--ink-muted); margin: 0.25rem 0 0; line-height: 1.55; }
+  .pk-note { font-size: 13.5px; color: var(--ink-muted); line-height: 1.55; margin: 0 0 0.5rem; }
+  .pk-note strong { color: var(--ink); }
+  .pk-map { display: inline-block; margin-top: 0.35rem; font-size: 13px; font-weight: 700; }
+  .pk-cta { text-align: center; margin-top: 1.5rem; color: var(--ink-muted); font-size: 14.5px; }
+  .pk-cta a { font-weight: 700; }
 
   /* LIST YOUR BUSINESS */
   .biz-submit { background: var(--green-pale); padding: 3rem 0 4rem; }
@@ -214,6 +255,10 @@
   .biz-detail-cue { display: inline-flex; align-items: center; gap: 5px; align-self: flex-start; margin-top: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--green-mid); }
   .biz-detail-cue::after { content: '\2192'; font-size: 13px; transition: transform 0.15s; }
   .biz-card.has-detail:hover .biz-detail-cue::after { transform: translateX(3px); }
+  /* Compact featured tiles: name + bio; the rest shows in the detail popup */
+  .tabs-section .biz-tags, .tabs-section .biz-address, .tabs-section .biz-phone, .tabs-section .biz-links { display: none; }
+  .tabs-section .biz-desc { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 13px; }
+  .tabs-section .stay-note { margin-top: -1.5rem; }
   .biz-detail-cue .fb-dot { width: 7px; height: 7px; border-radius: 50%; background: #1877F2; box-shadow: 0 0 0 2px #E8F0FB; }
 
   .modal-overlay { position: fixed; inset: 0; background: rgba(26,26,24,0.6); backdrop-filter: blur(2px); display: none; align-items: center; justify-content: center; padding: 1.25rem; z-index: 1000; opacity: 0; transition: opacity 0.2s; }
@@ -269,11 +314,15 @@
       </li>
       <li><a href="/things-to-do.html">Things to Do</a>
         <ul class="nav-dropdown">
-          <li><a href="/things-to-do.html#parks">Parks</a></li>
           <li><a href="/plan-your-outing.html">Plan Your Outing</a></li>
         </ul>
       </li>
-      <li><a href="/places-to-go.html" class="active">Places to Go</a></li>
+      <li><a href="/places-to-go.html" class="active">Places to Go</a>
+        <ul class="nav-dropdown">
+          <li><a href="/places-to-go.html#farm-stands">Farm Stands</a></li>
+          <li><a href="/places-to-go.html#parks">Parks</a></li>
+        </ul>
+      </li>
       <li><a href="/news.html">News & Development</a></li>
       <li><a href="/contact.html">Contact</a></li>
     </ul>
@@ -366,14 +415,6 @@
         <div class="biz-desc">Classic American burgers and hand-dipped milkshakes &mdash; a Watseka favorite for families and travelers alike.</div>
         <div class="biz-links"><a href="https://www.steaknshake.com" class="biz-link web" target="_blank">Website</a></div>
       </div>
-      <div class="biz-card has-detail" data-fb="https://www.facebook.com/61558991790370" data-bio="Watseka's newest steakhouse and bar, Trios brings a fresh night-out experience to town. The menu delivers premium hand-cut steaks, juicy burgers, made-to-order pastas, and plenty more, all paired beautifully with a specialty cocktail from the bar. Keep an eye out for the specials they run all throughout the week. Whether it's date night, a family gathering, or game day with friends, Trios is the perfect spot to settle in for a great meal and even better company.">
-        <div class="biz-card-top"><div class="biz-name">Trios Steakhouse</div></div>
-        <div class="biz-tags"><span class="town-tag">Watseka</span></div>
-        <div class="biz-address">1140 E. Walnut St., Watseka</div><a class="biz-phone" href="tel:+18154321116">(815) 432-1116</a>
-        <div class="biz-desc">Watseka's newest steakhouse and bar &mdash; premium cut steaks, burgers, pastas, and specialty drinks, with specials all week long. Perfect for date night, family gatherings, or game day.</div>
-        <div class="biz-links"><a href="https://www.facebook.com/profile.php?id=61558991790370" class="biz-link fb" target="_blank">Facebook</a></div>
-        <span class="biz-detail-cue"><span class="fb-dot"></span>View details &amp; latest posts</span>
-      </div>
     </div>
   </div>
 
@@ -426,36 +467,13 @@
         <div class="biz-links"><a href="https://www.facebook.com/profile.php?id=61574773300247" class="biz-link fb" target="_blank">Facebook</a></div>
         <span class="biz-detail-cue"><span class="fb-dot"></span>View details &amp; latest posts</span>
       </div>
-      <div class="biz-card">
-        <div class="biz-card-top"><div class="biz-name">Mary's Emporium</div><span class="chamber-badge">Chamber Member</span></div>
-        <div class="biz-tags"><span class="town-tag">Watseka</span></div>
-        <div class="biz-address">132 W. Walnut St., Watseka</div><a class="biz-phone" href="tel:+18154322247">(815) 432-2247</a>
-        <div class="biz-desc">Part salvage grocery, part ever-changing marketplace, Mary's Emporium is a downtown treasure hunt under one roof. Browse a rotating mix of vendors and merchandise &mdash; home goods, clothing, plants &amp; flowers, power tools, and so much more. With new finds arriving all the time, you never know what deal you'll dig up &mdash; a true bargain-lover's paradise.</div>
-        <div class="biz-links"><a href="https://www.facebook.com/groups/2038501793041585" class="biz-link fb" target="_blank">Facebook</a></div>
-      </div>
-      <div class="biz-card has-detail" data-fb="https://www.facebook.com/61568610675332" data-bio="A father-and-daughter gallery in the heart of downtown Watseka, Ingram Atelier specializes in original art &mdash; and creates art for all. Step inside to discover one-of-a-kind original works and the warm, family-driven passion behind every piece. Whether you're a seasoned collector or simply love beautiful things, you'll find something to inspire you.">
-        <div class="biz-card-top"><div class="biz-name">Ingram Atelier</div><span class="chamber-badge">Chamber Member</span></div>
-        <div class="biz-tags"><span class="town-tag">Watseka</span></div>
-        <div class="biz-address">203 1/2 E. Walnut St., Watseka</div>
-        <div class="biz-desc">A father-and-daughter gallery in downtown Watseka specializing in original art &mdash; creating art for all.</div>
-        <div class="biz-links"><a href="https://www.facebook.com/profile.php?id=61568610675332" class="biz-link fb" target="_blank">Facebook</a></div>
-        <span class="biz-detail-cue"><span class="fb-dot"></span>View details &amp; latest posts</span>
-      </div>
-      <div class="biz-card has-detail" data-fb="https://www.facebook.com/61590604463239" data-bio="MyClozet2yourz is dedicated to making our customers look good for Less.">
-        <div class="biz-card-top"><div class="biz-name">MyClozet2yourz</div></div>
-        <div class="biz-tags"><span class="town-tag">Watseka</span></div>
-        <div class="biz-address">102 S. Fourth St., Watseka</div>
-        <div class="biz-desc">MyClozet2yourz is dedicated to making our customers look good for Less.</div>
-        <div class="biz-links"><a href="https://www.facebook.com/profile.php?id=61590604463239" class="biz-link fb" target="_blank">Facebook</a></div>
-        <span class="biz-detail-cue"><span class="fb-dot"></span>View details &amp; latest posts</span>
-      </div>
     </div>
   </div>
 
   <!-- STAY -->
   <div class="tab-panel" id="tab-stay">
     <div class="cards-grid">
-      <div class="biz-card">
+      <div class="biz-card has-detail" data-fb="https://www.facebook.com/roffhomewatseka">
         <div class="biz-card-top"><div class="biz-name">The Roff House Bed &amp; Breakfast</div></div>
         <div class="biz-tags"><span class="town-tag">Watseka</span></div>
         <div class="biz-desc">Stay in one of Watseka's most historic homes &mdash; the 1868 Victorian Italianate where the famous Watseka Wonder case unfolded. A truly one-of-a-kind overnight experience in Downtown Watseka.</div>
@@ -463,25 +481,103 @@
           <a href="https://www.airbnb.com/rooms/39533310" class="biz-link web" target="_blank">Book on Airbnb</a>
           <a href="https://www.facebook.com/roffhomewatseka" class="biz-link fb" target="_blank">Facebook</a>
         </div>
+        <span class="biz-detail-cue"><span class="fb-dot"></span>View details &amp; latest posts</span>
       </div>
     </div>
     <p class="stay-note">Run a place to stay we should add? <a href="#list-your-business">Submit it here</a> or email <a href="mailto:contact@visitwatseka.com">contact@visitwatseka.com</a>.</p>
   </div>
 </div>
 
-<!-- FARM STANDS -->
-<section class="farm-section" id="farm-stands">
-  <div class="farm-inner">
-    <div class="eyebrow"><span class="eyebrow-text">Fresh From the Farm</span></div>
-    <h2 class="section-title">Farm Stands</h2>
-    <p class="section-sub">Roadside stands, u-pick patches, fresh eggs, honey, and seasonal produce straight from Iroquois County growers. Hours change with the seasons, so check their page before you head out.</p>
-    <div class="cards-grid" id="farm-grid" hidden></div>
-    <div class="farm-empty" id="farm-empty">
-      <h3>Run a farm stand?</h3>
-      <p>Whether it's sweet corn at the end of the driveway, a pumpkin patch, or a cooler of farm-fresh eggs, we'd love to help people find you. Listing is free.</p>
-      <a class="btn" href="#list-your-business" data-pick-category="Farm Stands">List Your Farm Stand</a>
+<!-- FARM STANDS + PARKS -->
+<section class="split-section">
+  <div class="split-inner">
+    <div class="split-col" id="farm-stands">
+      <div class="eyebrow"><span class="eyebrow-text">Fresh From the Farm</span></div>
+      <h2 class="section-title">Farm Stands</h2>
+      <p class="section-sub">Roadside stands, u-pick patches, fresh eggs, honey and seasonal produce straight from Iroquois County growers.</p>
+      <div id="farm-feature" hidden></div>
+      <div class="farm-empty" id="farm-empty">
+        <h3>Run a farm stand?</h3>
+        <p>Sweet corn at the end of the driveway, a pumpkin patch or a cooler of farm-fresh eggs, we'd love to help people find you. Listing is free.</p>
+        <a class="btn" href="#list-your-business" data-pick-category="Farm Stands">List Your Farm Stand</a>
+      </div>
+      <button type="button" class="split-more" data-expand="farm-more" aria-expanded="false" hidden>Explore More Farm Stands</button>
     </div>
-    <p class="farm-foot">Have a farm stand that isn't listed? <a href="#list-your-business" data-pick-category="Farm Stands">Add it here</a>. Looking for more local growers? Visit the <a href="/farmers-market/">Downtown Watseka Farmers Market</a>.</p>
+
+    <div class="split-col" id="parks">
+      <div class="eyebrow"><span class="eyebrow-text">Free to Explore</span></div>
+      <h2 class="section-title">Parks</h2>
+      <p class="section-sub">Playgrounds, a splash pad, fishing, disc golf, courts and plenty of room to run. Every park in Watseka is free.</p>
+      <article class="pk-card" id="park-lakeview">
+        <div class="pk-head"><h3 class="pk-name">Lakeview Park</h3><span class="pk-free">Free</span></div>
+        <div class="pk-where">200 Brianna Dr. (across from City Hall)</div>
+        <p class="pk-blurb">Watseka's do-it-all park. Stroll the path around the pond and follow the Story Walk, where the Watseka Public Library posts a new kids' book every month to read as you go.</p>
+        <ul class="pk-chips"><li>Playground with Climbing Wall</li><li>Free Splash Pad</li><li>Fishing Pond</li><li>Walking Path</li><li>Story Walk</li><li>Sand Volleyball</li><li>Outdoor Fitness Court</li><li>Pavilions</li><li>Restrooms (Seasonal)</li></ul>
+        <p class="pk-note"><strong>Splash Pad</strong> Free, 8 AM to 10 PM in warm weather.</p>
+        <p class="pk-note"><strong>Fishing</strong> Largemouth bass, bluegill and channel catfish, restocked often by the city. Ages 16 to 64 need a valid Illinois fishing license. Please follow the posted limits.</p>
+        <p class="pk-note"><strong>Pavilions</strong> Reserve through City Hall at <a href="tel:+18154326825">(815) 432-6825</a>.</p>
+        <p class="pk-note"><strong>Coming Soon</strong> A pickleball court and an amphitheater. Restrooms are closed for the winter.</p>
+        <a class="pk-map" href="https://www.google.com/maps/search/?api=1&query=200%20Brianna%20Dr%2C%20Watseka%2C%20IL%2060970" target="_blank" rel="noopener">Get Directions &rsaquo;</a>
+      </article>
+      <button type="button" class="split-more" data-expand="parks-more" aria-expanded="false">Explore All Parks</button>
+    </div>
+  </div>
+
+  <div class="split-panel" id="farm-more" hidden>
+    <div class="split-panel-head"><h3>More Farm Stands</h3><button type="button" class="split-close" data-expand="farm-more" aria-label="Close farm stands">&times;</button></div>
+    <div class="cards-grid" id="farm-grid"></div>
+    <p class="farm-foot">Hours change with the seasons, so check their page before you head out. Have a farm stand that isn't listed? <a href="#list-your-business" data-pick-category="Farm Stands">Add it here</a>. Looking for more local growers? Visit the <a href="/farmers-market/">Downtown Watseka Farmers Market</a>.</p>
+  </div>
+
+  <div class="split-panel" id="parks-more" hidden>
+    <div class="split-panel-head"><h3>All Parks</h3><button type="button" class="split-close" data-expand="parks-more" aria-label="Close parks">&times;</button></div>
+    <div class="pk-grid">
+      <article class="pk-card" id="park-legion">
+        <div class="pk-head"><h3 class="pk-name">Legion Park</h3><span class="pk-free">Free</span></div>
+        <div class="pk-where">968 S. 4th St.</div>
+        <p class="pk-blurb">A big park with something for everyone: three playground areas, a 9-hole disc golf course, walking paths and benches throughout. Home of the Watseka Family Festival every summer.</p>
+        <ul class="pk-chips"><li>3 Playgrounds</li><li>9-Hole Disc Golf</li><li>Baseball Field</li><li>Walking Paths</li><li>Picnic Areas</li><li>Swimming Pool</li><li>Legion Halls for Rent</li></ul>
+        <div class="pk-holiday" data-from="11-26" data-to="01-02">
+          <div class="pk-holiday-title">&#127876; Drive-Thru Christmas Light Display</div>
+          <p>November 26 to January 2, 5 to 10 PM. Hosted by the Watseka Area Chamber of Commerce. Free, with donations welcome at the end of the trail.</p>
+        </div>
+        <p class="pk-note"><strong>Swimming Pool</strong> Watseka Swimming Pool, 999 S. Legion St. $5 daily entry, open in summer. <a href="https://www.facebook.com/profile.php?id=61573923771000" target="_blank" rel="noopener">Pool updates on Facebook</a>.</p>
+        <p class="pk-note"><strong>Legion Halls</strong> Rent a hall for parties, meetings and gatherings. Contact Darla at <a href="tel:+19257832032">(925) 783-2032</a>.</p>
+        <a class="pk-map" href="https://www.google.com/maps/search/?api=1&query=968%20S%204th%20St%2C%20Watseka%2C%20IL%2060970" target="_blank" rel="noopener">Get Directions &rsaquo;</a>
+      </article>
+      <article class="pk-card" id="park-kay">
+        <div class="pk-head"><h3 class="pk-name">Kay Park</h3><span class="pk-free">Free</span></div>
+        <div class="pk-where">W. Walnut St. (next to Casey&#39;s)</div>
+        <p class="pk-blurb">A large playground with slides and swing sets, plus a big grassy lawn with plenty of room to run.</p>
+        <ul class="pk-chips"><li>Large Playground</li><li>Slides & Swings</li><li>Big Lawn</li><li>Large Pavilion</li></ul>
+        <p class="pk-note"><strong>Pavilion</strong> Reserve through City Hall at <a href="tel:+18154326825">(815) 432-6825</a>.</p>
+        <a class="pk-map" href="https://www.google.com/maps/search/?api=1&query=Kay%20Park%2C%20Watseka%2C%20IL" target="_blank" rel="noopener">Get Directions &rsaquo;</a>
+      </article>
+      <article class="pk-card" id="park-donovan">
+        <div class="pk-head"><h3 class="pk-name">Donovan Park</h3><span class="pk-free">Free</span></div>
+        <div class="pk-where">S. 4th St.</div>
+        <p class="pk-blurb">Nestled in a quiet neighborhood, with two playgrounds, a merry-go-round and a basketball court with adjustable hoops, so little ones can shoot too. Grab a bench or spread a picnic on the grass.</p>
+        <ul class="pk-chips"><li>2 Playgrounds</li><li>Swings</li><li>Merry-Go-Round</li><li>Slides</li><li>Adjustable Basketball Hoops</li><li>Benches</li><li>Picnic Lawn</li></ul>
+        <a class="pk-map" href="https://www.google.com/maps/search/?api=1&query=Donovan%20Park%2C%20Watseka%2C%20IL" target="_blank" rel="noopener">Get Directions &rsaquo;</a>
+      </article>
+      <article class="pk-card" id="park-peters">
+        <div class="pk-head"><h3 class="pk-name">Peters Park</h3><span class="pk-free">Free</span></div>
+        <div class="pk-where">N. 6th St. & Sheridan St.</div>
+        <p class="pk-blurb">About 6 acres with plenty of shade, a ball field, a tennis court and a playground. Great for a picnic.</p>
+        <ul class="pk-chips"><li>Baseball Field</li><li>Tennis Court</li><li>Playground</li><li>Picnic Tables</li><li>Open Lawn</li><li>Wheelchair Accessible</li></ul>
+        <p class="pk-note"><strong>Accessibility</strong> Wheelchair-accessible entrance and parking lot.</p>
+        <a class="pk-map" href="https://www.google.com/maps/search/?api=1&query=Peters%20Park%2C%20Watseka%2C%20IL" target="_blank" rel="noopener">Get Directions &rsaquo;</a>
+      </article>
+      <article class="pk-card" id="park-hubbard">
+        <div class="pk-head"><h3 class="pk-name">Hubbard Park</h3><span class="pk-free">Free</span></div>
+        <div class="pk-aka">Also called West Side Park</div>
+        <div class="pk-where">Chicago St. & Main St.</div>
+        <p class="pk-blurb">A neighborhood park on the west side of town with a brand-new playground and a basketball court.</p>
+        <ul class="pk-chips"><li>New Playground</li><li>Basketball Court</li></ul>
+        <a class="pk-map" href="https://www.google.com/maps/search/?api=1&query=Chicago%20St%20%26%20Main%20St%2C%20Watseka%2C%20IL%2060970" target="_blank" rel="noopener">Get Directions &rsaquo;</a>
+      </article>
+    </div>
+    <p class="pk-cta">Want a whole day outside? Try the <a href="/plan-your-outing.html#guide=parks">Park Hopper guide</a>.</p>
   </div>
 </section>
 
@@ -1612,6 +1708,47 @@
   });
   map.fitBounds(bounds, { padding: [30,30], maxZoom: 17 });
 })();
+</script>
+<script>
+  // Farm Stands / Parks: "Explore" buttons open the full list below the split.
+  (function(){
+    function setOpen(id, open, scroll){
+      var panel = document.getElementById(id);
+      if (!panel) return;
+      panel.hidden = !open;
+      document.querySelectorAll('.split-more[data-expand="' + id + '"]').forEach(function(b){
+        b.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!b.dataset.label) b.dataset.label = b.textContent;
+        b.textContent = open ? 'Show Less' : b.dataset.label;
+      });
+      if (open && scroll) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    document.querySelectorAll('[data-expand]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var id = b.getAttribute('data-expand');
+        setOpen(id, document.getElementById(id).hidden, true);
+      });
+    });
+    // Links like #park-legion (from the guides) open the parks list and jump to that park.
+    function fromHash(){
+      var h = location.hash.slice(1);
+      if (!h) return;
+      var target = document.getElementById(h);
+      if (!target) return;
+      var panel = target.closest('.split-panel');
+      if (panel) setOpen(panel.id, true, false);
+      setTimeout(function(){ target.scrollIntoView({ block: 'start' }); }, 30);
+    }
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
+
+    // Holiday callouts show from November 1 until their end date.
+    document.querySelectorAll('.pk-holiday').forEach(function (b) {
+      var d = new Date(), md = (d.getMonth() + 1) * 100 + d.getDate();
+      var to = +b.dataset.to.replace('-', '');
+      b.hidden = !(md >= 1101 || md <= to);
+    });
+  })();
 </script>
 <script src="/js/main.js"></script>
 <script src="/js/businesses.js"></script>

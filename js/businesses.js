@@ -152,9 +152,18 @@ var BUSINESS_API_URL = 'https://script.google.com/macros/s/AKfycbwTDH8nIEx15IzDb
     if (!grid) return;
     var farms = list.filter(isFarmStand);
     if (!farms.length) return;
+    // First stand is highlighted next to Parks; the rest open with
+    // the "Explore More Farm Stands" button.
+    var feature = document.getElementById('farm-feature');
+    if (feature) {
+      feature.appendChild(farmCard(farms[0]));
+      feature.hidden = false;
+      farms = farms.slice(1);
+    }
     farms.forEach(function (b) { grid.appendChild(farmCard(b)); });
-    grid.hidden = false;
     document.getElementById('farm-empty').hidden = true;
+    var more = document.querySelector('.split-more[data-expand="farm-more"]');
+    if (more) more.hidden = !farms.length;
   }
 
   function addToDirectory(list) {

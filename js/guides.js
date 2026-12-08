@@ -173,7 +173,7 @@
       ]
     },
     lakeview: {
-      name: 'Lakeview Park', addr: '200 Brianna Dr.', link: '/things-to-do.html#park-lakeview',
+      name: 'Lakeview Park', addr: '200 Brianna Dr.', link: '/places-to-go.html#park-lakeview',
       kinds: ['outdoors', 'do'], kids: true, group: 'lakeview',
       ideas: [
         'Walk the path around the pond and read this month\'s Story Walk book, picked by the Watseka Public Library.',
@@ -183,7 +183,7 @@
       ]
     },
     splash: {
-      name: 'Lakeview Park Splash Pad', addr: '200 Brianna Dr.', link: '/things-to-do.html#park-lakeview',
+      name: 'Lakeview Park Splash Pad', addr: '200 Brianna Dr.', link: '/places-to-go.html#park-lakeview',
       kinds: ['outdoors', 'do', 'treat'], kids: true, group: 'lakeview', season: [6, 8],
       ideas: [
         'Free, 8 AM to 10 PM. Bring towels and get soaked.',
@@ -191,7 +191,7 @@
       ]
     },
     legion: {
-      name: 'Legion Park', addr: '968 S. 4th St.', link: '/things-to-do.html#park-legion',
+      name: 'Legion Park', addr: '968 S. 4th St.', link: '/places-to-go.html#park-legion',
       kinds: ['outdoors', 'do'], kids: true, group: 'legion',
       ideas: [
         'Play a round on the 9-hole disc golf course. Lowest score picks the next stop.',
@@ -208,7 +208,7 @@
       ]
     },
     lights: {
-      name: 'Drive-Thru Christmas Light Display', addr: '968 S. 4th St.', link: '/things-to-do.html#park-legion',
+      name: 'Drive-Thru Christmas Light Display', addr: '968 S. 4th St.', link: '/places-to-go.html#park-legion',
       kinds: ['do', 'outdoors'], kids: true, group: 'legion', dates: [[11, 26], [1, 2]],
       ideas: [
         'Hosted by the Chamber at Legion Park, 5 to 10 PM. Free, with donations welcome at the end of the trail.',
@@ -217,7 +217,7 @@
       ]
     },
     kay: {
-      name: 'Kay Park', addr: 'W. Walnut St. (next to Casey\'s)', map: 'Kay Park, Watseka, IL', link: '/things-to-do.html#park-kay',
+      name: 'Kay Park', addr: 'W. Walnut St. (next to Casey\'s)', map: 'Kay Park, Watseka, IL', link: '/places-to-go.html#park-kay',
       kinds: ['outdoors', 'do'], kids: true,
       ideas: [
         'A big playground with slides and swings, plus lots of grass to run.',
@@ -226,7 +226,7 @@
       ]
     },
     donovan: {
-      name: 'Donovan Park', addr: 'S. 4th St.', map: 'Donovan Park, Watseka, IL', link: '/things-to-do.html#park-donovan',
+      name: 'Donovan Park', addr: 'S. 4th St.', map: 'Donovan Park, Watseka, IL', link: '/places-to-go.html#park-donovan',
       kinds: ['outdoors', 'do'], kids: true,
       ideas: [
         'Two playgrounds, swings, slides and a merry-go-round. Who can stay on the longest?',
@@ -235,7 +235,7 @@
       ]
     },
     peters: {
-      name: 'Peters Park', addr: 'N. 6th St. & Sheridan St.', link: '/things-to-do.html#park-peters',
+      name: 'Peters Park', addr: 'N. 6th St. & Sheridan St.', link: '/places-to-go.html#park-peters',
       kinds: ['outdoors', 'do'], kids: true,
       ideas: [
         'Bring rackets and play a few games on the tennis court.',
@@ -244,7 +244,7 @@
       ]
     },
     hubbard: {
-      name: 'Hubbard Park', addr: 'Chicago St. & Main St.', link: '/things-to-do.html#park-hubbard',
+      name: 'Hubbard Park', addr: 'Chicago St. & Main St.', link: '/places-to-go.html#park-hubbard',
       kinds: ['outdoors', 'do'], kids: true,
       ideas: [
         'Shoot some hoops on the basketball court. Play HORSE, loser buys the shakes.',
