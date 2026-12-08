@@ -251,6 +251,24 @@
         'Try out the brand-new playground.'
       ]
     },
+    arcade: {
+      name: 'Play It Again Arcade', addr: '123 N. 8th St.', link: '/places-to-go.html?q=Play%20It%20Again',
+      kinds: ['do', 'treat'], kids: true,
+      ideas: [
+        'Grab a handful of tokens and see who can top the high score.',
+        'Everyone picks one game to challenge the group. Winner picks the next stop.',
+        'Pool your tickets and see what prize you can win together.'
+      ]
+    },
+    rapidlanes: {
+      name: 'Rapid Lanes', addr: '405 NW Greely St.', town: 'Iroquois', map: '405 NW Greely St, Iroquois, IL 60945', link: '/places-to-go.html?q=Rapid%20Lanes',
+      kinds: ['do'], kids: true,
+      ideas: [
+        'Bowl a few frames in nearby Iroquois. Lowest score buys the snacks.',
+        'Bumpers up for the little ones, bragging rights for everyone else.',
+        'Make up team names and keep score for the whole group.'
+      ]
+    },
     roff: {
       name: 'The Roff House Bed & Breakfast', addr: '', link: 'https://www.airbnb.com/rooms/39533310',
       kinds: ['stay'], kids: true, external: true,
@@ -268,7 +286,7 @@
         { when: 'Morning', place: ['market', 'lakeview'], tip: { lakeview: 'Walk the Story Walk around the pond and read this month\'s kids\' book, then climb the rock wall on the playground.' } },
         { when: 'Late Morning', place: ['library', 'gallery'], tip: { gallery: 'Everyone picks the piece they would hang in their bedroom.' } },
         { when: 'Lunch', place: 'monicals', tip: 'Let the kids pick the toppings. The house salad is a must for the grown-ups.' },
-        { when: 'Afternoon', place: ['splash', 'pool', 'kay', 'donovan'], tip: { splash: 'Cool off at the free splash pad at Lakeview Park. Bring towels!', pool: 'Spend the afternoon at the Watseka Swimming Pool. $5 a person.', kay: 'Burn off lunch on the big playground at Kay Park.', donovan: 'Burn off lunch on the merry-go-round and two playgrounds at Donovan Park.' } },
+        { when: 'Afternoon', place: ['splash', 'pool', 'arcade', 'kay', 'donovan'], tip: { arcade: 'Tokens, high scores and prize tickets at Play It Again Arcade.', splash: 'Cool off at the free splash pad at Lakeview Park. Bring towels!', pool: 'Spend the afternoon at the Watseka Swimming Pool. $5 a person.', kay: 'Burn off lunch on the big playground at Kay Park.', donovan: 'Burn off lunch on the merry-go-round and two playgrounds at Donovan Park.' } },
         { when: 'Sweet Finish', place: 'steaknshake', tip: 'Hand-dipped milkshakes all around. Everyone tries a different flavor.' },
         { when: 'After Dark', place: 'lights', tip: 'Pajamas on, Christmas music up. Drive through the lights at Legion Park, 5 to 10 PM. Free!' }
       ]
@@ -336,7 +354,8 @@
         { when: 'Warm Up', place: 'hubbard', tip: 'Shoot some hoops at Hubbard Park before the game. Loser buys the first round.' },
         { when: 'Fuel Up', place: 'topper', tip: 'Slow-smoked BBQ. Come hungry.' },
         { when: 'Kickoff', place: 'traditions', tip: 'Grab a seat in front of the 100-inch screen. Darts at halftime.' },
-        { when: 'Last Round', place: 'silo', tip: 'Wind down downtown with a cold one on tap.' }
+        { when: 'Last Round', place: 'silo', tip: 'Wind down downtown with a cold one on tap.' },
+        { when: 'Bonus Round', place: 'rapidlanes', tip: 'Not ready to call it a night? Bowl a few frames at Rapid Lanes in nearby Iroquois.' }
       ]
     }
   ];
@@ -486,7 +505,7 @@
     var body = el('div', 'gd-stop-body');
     body.appendChild(el('div', 'gd-when', s.when));
     body.appendChild(el('div', 'gd-name', p.name));
-    if (p.addr) body.appendChild(el('div', 'gd-addr', p.addr + ', Watseka'));
+    if (p.addr) body.appendChild(el('div', 'gd-addr', p.addr + ', ' + (p.town || 'Watseka')));
     body.appendChild(el('p', 'gd-tip', s.tip));
     var actions = el('div', 'gd-stop-actions');
     var a = el('a', 'gd-link', p.linkLabel || (p.external ? 'Book a Stay' : 'View Details'));
