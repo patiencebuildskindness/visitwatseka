@@ -27,7 +27,7 @@
   /* HERO */
   .page-hero { background: var(--green-dark); padding: 5rem 1.5rem 4rem; text-align: center; position: relative; overflow: hidden; }
   .page-hero::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.04) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(255,255,255,0.03) 0%, transparent 50%); }
-  .hero-eyebrow { display: inline-block; background: rgba(201,125,16,0.9); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; padding: 5px 16px; border-radius: 20px; margin-bottom: 1.25rem; position: relative; }
+  .hero-eyebrow { display: inline-block; color: #E7C56E; font-size: 12.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem; position: relative; }
   .page-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 700; color: #fff; line-height: 1.15; margin-bottom: 0.6rem; position: relative; }
   .page-hero .tagline { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(1rem, 2vw, 1.2rem); color: rgba(255,255,255,0.7); max-width: 620px; margin: 0 auto; line-height: 1.65; position: relative; }
 
@@ -126,7 +126,18 @@
   .dir-member-links { display: flex; gap: 4px; margin-top: 3px; flex-wrap: wrap; }
 
   /* COUNTY CTA */
-  .county-cta { background: var(--green-dark); padding: 3.5rem 1.5rem; text-align: center; }
+  .county-cta { background: var(--green-dark); padding: 3.5rem 1.5rem; text-align: center; scroll-margin-top: 70px; }
+  html { scroll-behavior: smooth; }
+  .county-banner { display: block; background: var(--amber); color: #fff; text-decoration: none; padding: 2.4rem 1.5rem; text-align: center; margin-top: 1rem; position: relative; overflow: hidden; transition: background 0.2s; }
+  .county-banner::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 15% 50%, rgba(255,255,255,0.12) 0%, transparent 45%), radial-gradient(circle at 85% 50%, rgba(255,255,255,0.08) 0%, transparent 45%); pointer-events: none; }
+  .county-banner:hover { background: #D88912; color: #fff; }
+  .county-banner-inner { position: relative; max-width: 1060px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 1rem 2.5rem; flex-wrap: wrap; }
+  .county-banner-eyebrow { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.85); }
+  .county-banner-title { display: block; font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 3.5vw, 2.3rem); font-weight: 700; line-height: 1.2; }
+  .county-banner-sub { display: block; font-size: 15px; color: rgba(255,255,255,0.92); margin-top: 2px; }
+  .county-banner-cta { flex-shrink: 0; background: #fff; color: var(--amber); font-size: 13px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; padding: 12px 24px; border-radius: 6px; transition: transform 0.15s; }
+  .county-banner:hover .county-banner-cta { transform: translateY(2px); }
+  .county-banner + .split-section { margin-top: 0; }
   .county-cta h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; color: #fff; margin-bottom: 0.6rem; }
   .county-cta p { font-size: 14.5px; color: rgba(255,255,255,0.7); max-width: 520px; margin: 0 auto 1.5rem; line-height: 1.7; }
   .fb-fallback { display: block; margin-top: 0.75rem; text-align: center; font-size: 13px;
@@ -266,7 +277,9 @@
   .biz-card.has-detail:hover .biz-detail-cue::after { transform: translateX(3px); }
   /* Compact featured tiles: name + bio; the rest shows in the detail popup */
   .tabs-section .biz-tags, .tabs-section .biz-address, .tabs-section .biz-phone, .tabs-section .biz-links { display: none; }
-  .tabs-section .biz-desc { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 13px; }
+  .tabs-section .biz-desc { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 14px; color: var(--ink); }
+  .tabs-section .biz-name { font-size: 1.12rem; color: var(--green-dark); }
+  .tabs-section .biz-detail-cue { font-size: 11.5px; }
   .tabs-section .stay-note { margin-top: -1.5rem; }
   .biz-detail-cue .fb-dot { width: 7px; height: 7px; border-radius: 50%; background: #1877F2; box-shadow: 0 0 0 2px #E8F0FB; }
 
@@ -417,12 +430,13 @@
         <div class="biz-links"><a href="https://www.monicalspizza.com" class="biz-link web" target="_blank">Website</a><a href="https://www.facebook.com/monicals.of.watseka" class="biz-link fb" target="_blank">Facebook</a></div>
         <span class="biz-detail-cue"><span class="fb-dot"></span>View details &amp; latest posts</span>
       </div>
-      <div class="biz-card">
-        <div class="biz-card-top"><div class="biz-name">Steak 'n Shake</div><span class="chamber-badge">Chamber Member</span></div>
+      <div class="biz-card has-detail" data-fb="https://www.facebook.com/61586856876169" data-bio="La Potosina brings Mexican favorites to Downtown Watseka, right on Walnut Street. Stop in for tacos, burritos and more, whether you're grabbing a quick lunch or sitting down to dinner with the family.">
+        <div class="biz-card-top"><div class="biz-name">La Potosina</div></div>
         <div class="biz-tags"><span class="town-tag">Watseka</span></div>
-        <div class="biz-address">1520 E. Walnut St., Watseka</div><a class="biz-phone" href="tel:+18154320495">(815) 432-0495</a>
-        <div class="biz-desc">Classic American burgers and hand-dipped milkshakes &mdash; a Watseka favorite for families and travelers alike.</div>
-        <div class="biz-links"><a href="https://www.steaknshake.com" class="biz-link web" target="_blank">Website</a></div>
+        <div class="biz-address">200 W. Walnut St., Watseka</div><a class="biz-phone" href="tel:+18154324500">(815) 432-4500</a>
+        <div class="biz-desc">Mexican favorites in Downtown Watseka. Tacos, burritos and more, for a quick lunch or a family dinner.</div>
+        <div class="biz-links"><a href="https://www.facebook.com/profile.php?id=61586856876169" class="biz-link fb" target="_blank">Facebook</a></div>
+        <span class="biz-detail-cue"><span class="fb-dot"></span>View details &amp; latest posts</span>
       </div>
     </div>
   </div>
@@ -497,6 +511,18 @@
   </div>
 </div>
 
+<!-- EXPLORE THE COUNTY BANNER -->
+<a class="county-banner" href="#explore-county">
+  <span class="county-banner-inner">
+    <span>
+      <span class="county-banner-eyebrow">Beyond Watseka</span>
+      <span class="county-banner-title">Explore Iroquois County</span>
+      <span class="county-banner-sub">Great businesses across a dozen small towns, each worth the drive.</span>
+    </span>
+    <span class="county-banner-cta">Take Me There &darr;</span>
+  </span>
+</a>
+
 <!-- FARM STANDS + PARKS -->
 <section class="split-section">
   <div class="split-inner">
@@ -518,7 +544,7 @@
       <h2 class="section-title">Parks</h2>
       <p class="section-sub">Playgrounds, a splash pad, fishing, disc golf, courts and plenty of room to run. Every park in Watseka is free.</p>
       <article class="pk-card" id="park-lakeview">
-        <div class="pk-head"><h3 class="pk-name">Lakeview Park</h3><span class="pk-free">Free</span></div>
+        <div class="pk-head"><h3 class="pk-name">Lakeview Park</h3></div>
         <div class="pk-where">200 Brianna Dr. (across from City Hall)</div>
         <p class="pk-blurb">Watseka's do-it-all park. Stroll the path around the pond and follow the Story Walk, where the Watseka Public Library posts a new kids' book every month to read as you go.</p>
         <ul class="pk-chips"><li>Playground with Climbing Wall</li><li>Free Splash Pad</li><li>Fishing Pond</li><li>Walking Path</li><li>Story Walk</li><li>Sand Volleyball</li><li>Outdoor Fitness Court</li><li>Pavilions</li><li>Restrooms (Seasonal)</li></ul>
@@ -542,7 +568,7 @@
     <div class="split-panel-head"><h3>All Parks</h3><button type="button" class="split-close" data-expand="parks-more" aria-label="Close parks">&times;</button></div>
     <div class="pk-grid">
       <article class="pk-card" id="park-legion">
-        <div class="pk-head"><h3 class="pk-name">Legion Park</h3><span class="pk-free">Free</span></div>
+        <div class="pk-head"><h3 class="pk-name">Legion Park</h3></div>
         <div class="pk-where">968 S. 4th St.</div>
         <p class="pk-blurb">A big park with something for everyone: three playground areas, a 9-hole disc golf course, walking paths and benches throughout. Home of the Watseka Family Festival every summer.</p>
         <ul class="pk-chips"><li>3 Playgrounds</li><li>9-Hole Disc Golf</li><li>Baseball Field</li><li>Walking Paths</li><li>Picnic Areas</li><li>Swimming Pool</li><li>Legion Halls for Rent</li></ul>
@@ -555,7 +581,7 @@
         <a class="pk-map" href="https://www.google.com/maps/search/?api=1&query=968%20S%204th%20St%2C%20Watseka%2C%20IL%2060970" target="_blank" rel="noopener">Get Directions &rsaquo;</a>
       </article>
       <article class="pk-card" id="park-kay">
-        <div class="pk-head"><h3 class="pk-name">Kay Park</h3><span class="pk-free">Free</span></div>
+        <div class="pk-head"><h3 class="pk-name">Kay Park</h3></div>
         <div class="pk-where">W. Walnut St. (next to Casey&#39;s)</div>
         <p class="pk-blurb">A large playground with slides and swing sets, plus a big grassy lawn with plenty of room to run.</p>
         <ul class="pk-chips"><li>Large Playground</li><li>Slides & Swings</li><li>Big Lawn</li><li>Large Pavilion</li></ul>
@@ -563,14 +589,14 @@
         <a class="pk-map" href="https://www.google.com/maps/search/?api=1&query=Kay%20Park%2C%20Watseka%2C%20IL" target="_blank" rel="noopener">Get Directions &rsaquo;</a>
       </article>
       <article class="pk-card" id="park-donovan">
-        <div class="pk-head"><h3 class="pk-name">Donovan Park</h3><span class="pk-free">Free</span></div>
+        <div class="pk-head"><h3 class="pk-name">Donovan Park</h3></div>
         <div class="pk-where">S. 4th St.</div>
         <p class="pk-blurb">Nestled in a quiet neighborhood, with two playgrounds, a merry-go-round and a basketball court with adjustable hoops, so little ones can shoot too. Grab a bench or spread a picnic on the grass.</p>
         <ul class="pk-chips"><li>2 Playgrounds</li><li>Swings</li><li>Merry-Go-Round</li><li>Slides</li><li>Adjustable Basketball Hoops</li><li>Benches</li><li>Picnic Lawn</li></ul>
         <a class="pk-map" href="https://www.google.com/maps/search/?api=1&query=Donovan%20Park%2C%20Watseka%2C%20IL" target="_blank" rel="noopener">Get Directions &rsaquo;</a>
       </article>
       <article class="pk-card" id="park-peters">
-        <div class="pk-head"><h3 class="pk-name">Peters Park</h3><span class="pk-free">Free</span></div>
+        <div class="pk-head"><h3 class="pk-name">Peters Park</h3></div>
         <div class="pk-where">N. 6th St. & Sheridan St.</div>
         <p class="pk-blurb">About 6 acres with plenty of shade, a ball field, a tennis court and a playground. Great for a picnic.</p>
         <ul class="pk-chips"><li>Baseball Field</li><li>Tennis Court</li><li>Playground</li><li>Picnic Tables</li><li>Open Lawn</li><li>Wheelchair Accessible</li></ul>
@@ -578,7 +604,7 @@
         <a class="pk-map" href="https://www.google.com/maps/search/?api=1&query=Peters%20Park%2C%20Watseka%2C%20IL" target="_blank" rel="noopener">Get Directions &rsaquo;</a>
       </article>
       <article class="pk-card" id="park-hubbard">
-        <div class="pk-head"><h3 class="pk-name">Hubbard Park</h3><span class="pk-free">Free</span></div>
+        <div class="pk-head"><h3 class="pk-name">Hubbard Park</h3></div>
         <div class="pk-aka">Also called West Side Park</div>
         <div class="pk-where">Chicago St. & Main St.</div>
         <p class="pk-blurb">A neighborhood park on the west side of town with a brand-new playground and a basketball court.</p>
@@ -643,6 +669,10 @@
         <div class="dir-avatar-init" style="display:none">B</div>
         <div class="dir-member-info"><span class="dir-member-name">Bookish Book Cafe &amp; Wine Bar</span><span class="chamber-star" title="Chamber Member">&#9733; Chamber Member</span><span class="dir-member-addr">131 E. Walnut St.</span><a class="dir-member-phone" href="tel:+18153834152">(815) 383-4152</a><div class="dir-member-links"><a href="https://www.facebook.com/people/Bookish-Book-Cafe-Wine-Bar/61565707949505" class="biz-link fb" target="_blank">FB</a><a href="https://www.instagram.com/bookish.watseka" class="biz-link ig" target="_blank">IG</a></div>
       </div></div>
+        <div class="dir-member">
+        <div class="dir-avatar-init">L</div>
+        <div class="dir-member-info"><span class="dir-member-name">La Potosina</span><span class="dir-member-addr">200 W. Walnut St.</span><a class="dir-member-phone" href="tel:+18154324500">(815) 432-4500</a><div class="dir-member-links"><a href="https://www.facebook.com/profile.php?id=61586856876169" class="biz-link fb" target="_blank">FB</a></div></div>
+      </div>
         <div class="dir-member">
         <img class="dir-avatar" src="/images/avatars/mcdonald-s.jpg" alt="McDonald&#x27;s" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div class="dir-avatar-init" style="display:none">M</div>
@@ -1439,7 +1469,7 @@
 </div>
 
 <!-- EXPLORE THE COUNTY -->
-<div class="county-cta">
+<div class="county-cta" id="explore-county">
   <div style="font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:.6rem;">Beyond Watseka</div>
   <h2>Explore Iroquois County</h2>
   <p>Watseka is just the beginning. Discover great businesses across a dozen small towns in Iroquois County &mdash; each worth the drive.</p>
