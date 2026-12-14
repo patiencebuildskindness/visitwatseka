@@ -6,8 +6,8 @@
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
-<title>News & Development — Visit Watseka, Illinois</title>
-<meta name="description" content="News and development updates from Watseka, Illinois. Community projects, downtown revitalization, and what's new in Iroquois County.">
+<title>News &amp; Development | Visit Watseka, Illinois</title>
+<meta name="description" content="Watseka council recaps, local business spotlights, downtown development and community stories from Watseka, Illinois. Share your own story.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
@@ -68,17 +68,161 @@
 
 
 <div class="page-header">
-  <h1>News & Development</h1>
+  <h1>News &amp; Development</h1>
   <h2>What's Happening in Watseka</h2>
 </div>
 
-<div class="under-construction">
-  <span class="under-construction-icon">🚧</span>
-  <h2>Under Construction</h2>
-  <p>We're building a space to share community news, downtown development updates, and stories about what's growing in Watseka. Check back soon!</p>
-  <p style="font-size:13px; color:var(--ink-light);">In the meantime, visit our <a href="/farmers-market/">Farmers' Market page</a> or follow us on <a href="https://www.facebook.com/profile.php?id=61574346598973" target="_blank">Facebook</a> for the latest updates.</p>
-  <a href="/" class="btn btn-secondary" style="margin-top:1rem;">Back to Home</a>
-</div>
+<p class="news-intro">Plain-language recaps of city and county meetings, the people and businesses that make Watseka home, and what's being built, opened and restored around town.</p>
+
+<!-- LATEST STORIES
+     Newest post goes FIRST. To add a post, copy one card below, paste it at the
+     top of the grid, and change the link, image, tag, date, title and summary.
+     Tag classes: council, spotlight, development, memories.
+
+     <a class="news-card" href="/news/2027-01-council-recap.html">
+       <div class="news-card-img"><img src="/images/news/2027-01-council-recap.jpg" alt="Watseka City Hall" loading="lazy"></div>
+       <div class="news-card-body">
+         <span><span class="news-tag council">Council Recap</span></span>
+         <span class="news-card-date">January 13, 2027</span>
+         <h3>Title of the post</h3>
+         <p>One or two sentences on what the post is about.</p>
+         <span class="news-card-more">Read More &rsaquo;</span>
+       </div>
+     </a>
+-->
+<section class="news-section" id="latest">
+  <h2 class="section-title">Latest Stories</h2>
+  <p class="section-subtitle">News from around town, newest first.</p>
+  <div class="news-grid" id="news-grid">
+
+    <div class="news-empty" id="news-empty">
+      <h3>Our first stories are on the way</h3>
+      <p>Check back soon, or <a href="#share-your-story">share a story with us</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU'LL FIND HERE -->
+<section class="news-section" style="padding-top:0;">
+  <h2 class="section-title">What You'll Find Here</h2>
+  <p class="section-subtitle">Four kinds of stories, all about Watseka.</p>
+  <div class="series-grid">
+    <div class="series-tile">
+      <span class="news-tag council">Council Recaps</span>
+      <h3 style="margin-top:0.6rem;">What the City Decided</h3>
+      <p>A short summary after each Watseka City Council meeting: what happened, what it means for you, and what's coming up next.</p>
+    </div>
+    <div class="series-tile">
+      <span class="news-tag spotlight">Business Spotlights</span>
+      <h3 style="margin-top:0.6rem;">Why I Opened Here</h3>
+      <p>Get to know the owners behind Watseka's shops, restaurants and services: how they started, and why they chose Watseka.</p>
+    </div>
+    <div class="series-tile">
+      <span class="news-tag development">Downtown Development</span>
+      <h3 style="margin-top:0.6rem;">Now Open &amp; Coming Soon</h3>
+      <p>New businesses, renovations, storefront changes and street projects, plus updates as they move along.</p>
+    </div>
+    <div class="series-tile">
+      <span class="news-tag memories">Watseka Memories</span>
+      <h3 style="margin-top:0.6rem;">Then &amp; Now</h3>
+      <p>Old photos, longtime residents and the stories behind the buildings we walk past every day.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SHARE YOUR STORY -->
+<section class="story-submit" id="share-your-story">
+  <div class="container-narrow">
+    <h2 class="section-title">Share Your Story</h2>
+    <p class="section-subtitle">Know a business, neighbor or piece of Watseka history that deserves a spotlight? Tell us about it. You don't have to write the whole thing. Give us the basics and we'll reach out, or we can sit down for a quick interview.</p>
+    <ul class="story-ideas">
+      <li>A business worth spotlighting</li>
+      <li>A neighbor, volunteer or veteran</li>
+      <li>A Watseka memory or old photo</li>
+      <li>Something opening, closing or changing</li>
+    </ul>
+
+    <form id="story-form" class="card">
+      <div class="card-body">
+        <div class="field-grid">
+          <div class="field">
+            <label for="st-type">What kind of story? <span class="req">*</span></label>
+            <select id="st-type" name="storyType" required>
+              <option value="">Choose one</option>
+              <option value="Business Spotlight">Business Spotlight (my business or one I love)</option>
+              <option value="Nominate a Neighbor">Nominate a Neighbor</option>
+              <option value="Watseka Memory">Watseka Memory or Old Photo</option>
+              <option value="News Tip">News Tip (opening, closing, project)</option>
+              <option value="Other">Something Else</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="st-about">Who or what is it about? <span class="hint">A business, person or place.</span></label>
+            <input type="text" id="st-about" name="about" maxlength="150">
+          </div>
+          <div class="field span-2">
+            <label for="st-story">Tell us about it <span class="req">*</span> <span class="hint">A few sentences is plenty.</span></label>
+            <textarea id="st-story" name="story" rows="6" maxlength="5000" required></textarea>
+          </div>
+          <div class="field span-2">
+            <label for="st-photo">Photo <span class="hint">Optional. Only send photos you took or have permission to share.</span></label>
+            <input type="file" id="st-photo" name="photo" accept="image/*">
+            <div class="story-preview" hidden></div>
+          </div>
+          <div class="field span-2">
+            <label for="st-interview">Would you be open to a short interview?</label>
+            <select id="st-interview" name="interview">
+              <option value="Yes">Yes, reach out to me</option>
+              <option value="Maybe">Maybe, let's talk first</option>
+              <option value="No">No, just passing this along</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+        <p class="story-private">Your contact info is only for us, so we can follow up. It won't be shown on the site.</p>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="st-name">Your Name <span class="req">*</span></label>
+            <input type="text" id="st-name" name="contactName" maxlength="100" required>
+          </div>
+          <div class="field">
+            <label for="st-email">Your Email <span class="req">*</span></label>
+            <input type="email" id="st-email" name="contactEmail" maxlength="150" required>
+          </div>
+          <div class="field">
+            <label for="st-phone">Your Phone</label>
+            <input type="tel" id="st-phone" name="contactPhone" maxlength="40">
+          </div>
+          <div class="field">
+            <label for="st-town">Your Town</label>
+            <input type="text" id="st-town" name="town" maxlength="60" value="Watseka">
+          </div>
+        </div>
+        <div class="story-hp" aria-hidden="true">
+          <label for="st-website">Leave this empty</label>
+          <input type="text" id="st-website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <label class="agree-item story-agree">
+          <input type="checkbox" name="permission" required>
+          <span>Visit Watseka may contact me about this story, and may use what I've shared (including any photo) in a post. Nothing is published without checking with me first.</span>
+        </label>
+
+        <p class="story-error" role="alert" hidden></p>
+        <div style="text-align:center; margin-top:1.25rem;">
+          <button type="submit" class="btn-submit">Send My Story</button>
+        </div>
+      </div>
+    </form>
+
+    <div id="story-thanks" class="story-thanks" hidden>
+      <h3>Thank you!</h3>
+      <p>We got your story and will be in touch soon. You can also reach us anytime at <a href="mailto:contact@visitwatseka.com">contact@visitwatseka.com</a>.</p>
+    </div>
+  </div>
+</section>
 
 <footer class="site-footer">
   <div class="footer-inner">
@@ -127,5 +271,6 @@
 </footer>
 
 <script src="/js/main.js"></script>
+<script src="/js/stories.js"></script>
 </body>
 </html>
