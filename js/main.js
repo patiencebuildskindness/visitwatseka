@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (!dropdown) return;
     var mainLink = li.querySelector(':scope > a');
     mainLink.addEventListener('click', function(e) {
-      if (window.innerWidth <= 1220) {
+      if (window.innerWidth <= 1300) {
         e.preventDefault();
         li.classList.toggle('dropdown-open');
       }
@@ -115,4 +115,20 @@ document.addEventListener('DOMContentLoaded', function () {
   box.dispatchEvent(new Event('input'));
   var sec = box.closest('section') || box;
   window.scrollTo({ top: sec.getBoundingClientRect().top + window.pageYOffset - 90, behavior: 'auto' });
+});
+
+/* Apply ?cat= on the directory page to open one category,
+   e.g. /places-to-go.html?cat=Healthcare opens "Healthcare & Medical". */
+document.addEventListener('DOMContentLoaded', function () {
+  var want = new URLSearchParams(location.search).get('cat');
+  if (!want) return;
+  want = want.toLowerCase();
+  var tiles = document.querySelectorAll('#cat-grid .cat-tile');
+  for (var i = 0; i < tiles.length; i++) {
+    if (tiles[i].textContent.toLowerCase().indexOf(want) === 0) {
+      // Let the directory's own click handler open and scroll to it.
+      setTimeout(function (t) { t.click(); }.bind(null, tiles[i]), 0);
+      return;
+    }
+  }
 });
