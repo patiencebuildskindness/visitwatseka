@@ -431,6 +431,24 @@
     .promo-video-play span { width: 68px; height: 68px; }
     .promo-modal--video .promo-modal-body { padding: 1.1rem 1.2rem 1.3rem; }
   }
+  /* ── Winter market shopper popup (Dec 20, 2026) ── */
+  .promo-modal--wfm .promo-modal-poster { background: #EFEFEF; }
+  .promo-modal--wfm .promo-modal-body { padding: 2.25rem 2.25rem; }
+  .promo-modal--wfm .promo-modal-eyebrow { color: #C97D10; }
+  .promo-wfm-vendors-label {
+    font-size: 12px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--green-dark); margin-bottom: 0.5rem;
+  }
+  .promo-wfm-vendors {
+    list-style: none; display: flex; flex-wrap: wrap; gap: 0.35rem;
+    margin: 0 0 1.5rem; padding: 0;
+  }
+  .promo-wfm-vendors li {
+    background: var(--green-pale); border: 1px solid var(--green-light);
+    border-radius: 999px; padding: 0.2rem 0.65rem;
+    font-size: 12px; font-weight: 700; color: var(--green-dark);
+  }
+
   @media (max-width: 700px) {
     .promo-modal { padding: 0; }
     .promo-modal-card {
@@ -718,14 +736,52 @@
   </div>
 </div>
 
+<div id="wfm-dec-popup" class="promo-modal promo-modal--wfm" role="dialog" aria-modal="true" aria-labelledby="wfm-dec-title">
+  <div class="promo-modal-card">
+    <button class="promo-modal-close" aria-label="Close">&times;</button>
+    <img class="promo-modal-poster" src="/images/winter-market-2026-12-20.jpg"
+         alt="Winter Farmers Market flyer: enjoy last minute shopping, drinking and dining at The Homestead Venue. Sunday, December 20, 1 PM to 5 PM. Shop, eat, support local.">
+    <div class="promo-modal-body">
+      <span class="promo-modal-eyebrow">Sunday, December 20 &middot; 1 to 5 PM</span>
+      <h2 id="wfm-dec-title">Winter Farmers Market</h2>
+      <p class="promo-modal-sub">The Homestead Venue &middot; 119 W Walnut St</p>
+      <p class="promo-modal-text">Finish your holiday list with last minute shopping, drinks and dining, all indoors and all local. Shop, eat, and support Watseka makers and growers.</p>
+      <p class="promo-wfm-vendors-label">Vendors this Sunday</p>
+      <ul class="promo-wfm-vendors">
+        <li>Caddyshack Meats</li>
+        <li>C.S.W. Farms &amp; Produce</li>
+        <li>The Holistic Crone</li>
+        <li>O&rsquo;Gypsy</li>
+        <li>Sugar Creek Trading Company</li>
+        <li>Dipped in Grace</li>
+        <li>Avrey&rsquo;s Dessert Delights</li>
+        <li>Blooms &amp; Jam</li>
+        <li>Naturistic Graphs</li>
+        <li>Sweet Victory Farm</li>
+        <li>A Dog&rsquo;s Nose Knows</li>
+        <li>Maggy&rsquo;s Gift Shop</li>
+        <li>Sisters for a Cure</li>
+        <li>Timber &amp; Sparkle</li>
+        <li>Bee the Light</li>
+        <li>Jewelry by Lisa</li>
+        <li>Millionaire&rsquo;s Roast</li>
+        <li>S &amp; H Crafts</li>
+      </ul>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=The+Homestead+Venue+119+W+Walnut+St+Watseka+IL" target="_blank" rel="noopener" class="promo-modal-btn">Get Directions</a>
+    </div>
+  </div>
+</div>
+
 <script src="/js/main.js"></script>
 <script>
   (function () {
     // Two popups share one slot. Hubbard Trail Days runs until the day after the
-    // event, then the winter market promo takes over. They never both fire.
+    // event, then the winter market promo takes over, then the Dec 20 shopper
+    // popup runs until the market closes. Only one ever fires.
     var HTD_END     = new Date(2026, 8, 13);   // Sun Sep 13, 2026
     var GALLERY_END = new Date(2026, 9, 20);   // Tue Oct 20, 2026
     var WINTER_END  = new Date(2026, 10, 22);  // Sun Nov 22, 2026
+    var WFM_DEC_END = new Date(2026, 11, 20, 17); // Sun Dec 20, 2026, 5 PM (market closes)
     var now = new Date();
 
     var modal, KEY, delay = 5000;
@@ -740,6 +796,10 @@
     } else if (now < WINTER_END) {
       modal = document.getElementById('promo-popup');
       KEY = 'promoPopupDismissed-2026-wintermarket-v1';
+    } else if (now < WFM_DEC_END) {
+      modal = document.getElementById('wfm-dec-popup');
+      KEY = 'promoPopupDismissed-2026-wfm-dec20-v1';
+      delay = 2500;
     }
     if (!modal) return;
     try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
